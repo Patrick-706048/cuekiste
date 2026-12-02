@@ -17,3 +17,11 @@ export function writeTestFolder(dir) {
   for (const [name, seconds] of tones) fs.writeFileSync(path.join(dir, `${name}.wav`), wav(seconds));
   for (const name of ['08_kaputt.mp3', '._01_Glocke.wav', 'notizen.txt']) fs.writeFileSync(path.join(dir, name), 'keine Audiodatei');
 }
+
+export function writeLongFolder(dir, count) {
+  fs.mkdirSync(dir, { recursive: true });
+  for (let i = 1; i <= count; i++) {
+    const n = String(i).padStart(2, '0');
+    fs.writeFileSync(path.join(dir, `${n}_Cue ${n}.wav`), wav(3));
+  }
+}

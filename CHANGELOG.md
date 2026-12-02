@@ -2,7 +2,21 @@
 
 Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 
-## [Unveröffentlicht]
+## [1.1.0] – unveröffentlicht
+
+### Neu
+
+- Bühnenmodus mit großer Anzeige und den neun Cues der Seite
+- Seiten zu je neun Cues, Wechsel mit `←` `→`
+- Loop pro Datei, Master-Lautstärke, Wahl des Ausgabegeräts
+- Startseite mit bis zu fünf zuletzt verwendeten Ordnern und abschaltbarem Wachhalten
+- Oberfläche auf Deutsch und Englisch
+
+### Geändert
+
+- Die Tasten `1`–`9` gelten für die sichtbare Seite statt nur für die ersten neun Zeilen
+
+### Dokumentation
 
 - Dokumentation ergänzt: Verhalten, Grenzen und Fehlerhilfe im README, englische Anleitung, Hinweise zum Mitentwickeln
 

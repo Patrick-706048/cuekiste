@@ -26,11 +26,11 @@
   #running div { color:var(--green); }
   #running div.paused { color:var(--amber); }
   #running div.stopping { color:var(--dim); }
-  main { padding:8px 20px 80px; }
+  main { padding:8px 20px 100px; }
   table { width:100%; border-collapse:collapse; }
   th { text-align:left; color:var(--dim); font-weight:500; font-size:12px; padding:8px; }
   td { padding:8px; border-top:1px solid var(--line); vertical-align:middle; }
-  tbody tr { cursor:pointer; scroll-margin:200px 0 80px; }
+  tbody tr { cursor:pointer; scroll-margin:250px 0 100px; }
   tr.selected { background:#28344d; box-shadow:inset 4px 0 0 var(--blue); }
   tr.playing { background:#173528; }
   tr.paused { background:#3a2f16; }
@@ -50,70 +50,293 @@
   .actions { width:150px; white-space:nowrap; text-align:right; }
   .actions button { padding:5px 10px; min-width:44px; }
   #empty { text-align:center; color:var(--dim); padding:60px 20px; border:2px dashed var(--line); border-radius:14px; margin-top:20px; }
-  #notice { position:fixed; left:0; right:0; bottom:44px; text-align:center; pointer-events:none; }
+  #notice { position:fixed; left:0; right:0; bottom:76px; text-align:center; pointer-events:none; }
   #notice span { display:inline-block; background:var(--amber); color:#1b1500; font-weight:600; border-radius:8px; padding:8px 16px; margin:0 16px; }
-  footer { position:fixed; left:0; right:0; bottom:0; background:var(--panel); border-top:1px solid var(--line); padding:10px 20px; color:var(--dim); font-size:13px; white-space:nowrap; overflow:auto; }
+  footer { position:fixed; left:0; right:0; bottom:0; background:var(--panel); border-top:1px solid var(--line); padding:8px 20px; color:var(--dim); font-size:13px; white-space:nowrap; display:flex; flex-wrap:wrap; gap:4px 0; }
   kbd { border:1px solid var(--line); border-radius:4px; padding:0 6px; color:var(--text); background:var(--bg); }
   footer span { margin-right:16px; }
   body.dragging { outline:3px dashed var(--blue); outline-offset:-8px; }
   [hidden] { display:none !important; }
-  @media (max-width:800px) { .fade { display:none; } .vol { width:130px; } .vol input { width:70px; } }
+  .pill { cursor:pointer; }
+  .pill.off { color:var(--amber); }
+  button.primary { background:var(--text); color:#121316; border-color:var(--text); font-weight:700; }
+  .master { display:flex; align-items:center; gap:8px; color:var(--dim); font-size:13px; }
+  .master input { width:100px; }
+  .master output { width:44px; font-variant-numeric:tabular-nums; }
+  .tools { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:10px; }
+  .tools button { padding:3px 12px; font-size:13px; }
+  .pager { display:flex; align-items:center; gap:10px; margin-left:auto; color:var(--dim); font-size:13px; }
+  .loop { width:56px; text-align:center; }
+  .loop input { width:18px; height:18px; accent-color:var(--green); }
+
+  /* Startbildschirm */
+  #startScreen { min-height:100vh; display:flex; flex-direction:column; }
+  .head { display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:12px 20px; border-bottom:1px solid var(--line); }
+  .start-body { flex:1; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:48px; padding:32px 20px; }
+  .start-load { flex:1 1 420px; max-width:640px; display:flex; flex-direction:column; gap:18px; }
+  .start-load h2 { margin:0; font-size:34px; }
+  .start-load p { margin:0; color:var(--dim); font-size:17px; }
+  .drop { border:2px dashed #4a4e57; border-radius:16px; min-height:230px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:20px; }
+  .drop strong { font-size:21px; }
+  .drop button { font-size:17px; padding:13px 26px; }
+  .start-side { flex:1 1 280px; max-width:400px; display:flex; flex-direction:column; gap:10px; }
+  .start-side h3 { margin:0; font-size:17px; }
+  #recentList { display:flex; flex-direction:column; gap:10px; }
+  #recentList:empty { display:none; }
+  .recent { display:flex; gap:6px; }
+  .recent .go { flex:1; min-width:0; display:flex; justify-content:space-between; gap:12px; text-align:left; padding:13px 15px; font-weight:600; overflow-wrap:anywhere; }
+  .recent .go span + span { font-weight:400; color:var(--dim); white-space:nowrap; }
+  .check { display:flex; gap:12px; align-items:center; margin-top:16px; cursor:pointer; }
+  .check input { width:20px; height:20px; accent-color:var(--green); }
+  .hint { color:var(--dim); font-size:13px; }
+  .start-foot { padding:12px 20px; color:var(--dim); font-size:13px; display:flex; gap:16px; flex-wrap:wrap; }
+
+  /* Bühnenmodus */
+  #stageView { height:100vh; height:100dvh; display:flex; flex-direction:column; background:#0b0c0e; }
+  .stage-head { display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding:8px 24px; border-bottom:1px solid #26282e; color:var(--dim); font-size:14px; }
+  .stage-head strong { color:var(--text); font-size:16px; }
+  .spacer { margin-left:auto; }
+  .stage-body { flex:1; min-height:0; display:flex; gap:24px; padding:20px 24px; }
+  #stageMain { flex:1; min-width:0; overflow:hidden; border:2px solid var(--line); border-radius:16px; background:#15161b; padding:28px 40px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+  .label { font-size:14px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--dim); }
+  .stage-title { font-size:clamp(32px, min(6.5vw, 11vh), 92px); font-weight:700; line-height:1.08; margin-top:8px; overflow-wrap:anywhere; }
+  .stage-title b { margin-right:.25em; }
+  .stage-time { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; font-variant-numeric:tabular-nums; }
+  .stage-time span:first-child { font-size:clamp(48px, min(9vw, 15vh), 124px); font-weight:700; line-height:1; }
+  .stage-time span:last-child { font-size:clamp(20px, 4vh, 36px); color:#b7c4bd; }
+  .stage-bar { height:16px; border-radius:8px; background:#2c2f36; margin-top:18px; overflow:hidden; }
+  .stage-bar i { display:block; height:100%; width:0; background:var(--green); }
+  #stageMain.playing { background:#12301f; border-color:var(--green); }
+  #stageMain.playing .label, #stageMain.playing .stage-title b { color:var(--green); }
+  #stageMain.paused { background:#33260a; border-color:var(--amber); }
+  #stageMain.paused .label, #stageMain.paused .stage-title b { color:var(--amber); }
+  #stageMain.paused .stage-bar i { background:var(--amber); }
+  #stageMain.stopping .stage-bar i { background:var(--dim); }
+  .side { width:360px; flex:none; min-height:0; display:flex; flex-direction:column; gap:14px; }
+  .next { border:2px solid var(--text); border-radius:16px; background:#1c1e23; padding:18px 22px; display:flex; flex-direction:column; gap:8px; }
+  .next-name { font-size:clamp(24px, 4.5vh, 38px); font-weight:700; line-height:1.12; overflow-wrap:anywhere; }
+  .next button { display:flex; justify-content:center; align-items:center; gap:10px; padding:13px; font-size:18px; }
+  #stageOthers { flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; gap:10px; }
+  .voice { flex:none; border:2px solid var(--green); background:#12301f; border-radius:14px; padding:10px 18px; }
+  .voice .label { color:var(--green); font-size:12px; }
+  .voice .voice-name { font-size:21px; font-weight:700; overflow-wrap:anywhere; }
+  .voice .voice-time { color:#c9ccd3; font-variant-numeric:tabular-nums; }
+  .voice.paused { border-color:var(--amber); background:#33260a; }
+  .voice.paused .label { color:var(--amber); }
+  .voice.stopping { border-color:var(--line); background:#1c1e23; }
+  .voice.stopping .label { color:var(--dim); }
+  .big { display:flex; justify-content:center; align-items:center; gap:12px; padding:15px; font-size:19px; font-weight:700; }
+  .chips { flex:none; display:grid; grid-template-columns:repeat(9, minmax(0,1fr)); gap:10px; padding:0 24px; }
+  .chip { height:clamp(72px, 12vh, 100px); min-width:0; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; text-align:left; padding:8px 12px; border:2px solid var(--line); border-radius:10px; background:#1c1e23; }
+  .chip b { font-size:26px; line-height:1.1; }
+  .chip b small { font-size:12px; font-weight:400; color:var(--dim); margin-left:8px; }
+  .chip > span { font-size:14px; font-weight:600; max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .chip.playing { border-color:var(--green); background:#12301f; }
+  .chip.playing b { color:var(--green); }
+  .chip.paused { border-color:var(--amber); background:#33260a; }
+  .chip.paused b { color:var(--amber); }
+  .chip.selected { border-color:var(--text); }
+  .chip.broken > span { color:var(--red); }
+  .chip:disabled { visibility:hidden; }
+  .stage-foot { flex:none; display:flex; flex-wrap:wrap; gap:4px 22px; padding:10px 24px; white-space:nowrap; color:var(--dim); font-size:13px; }
+
+  /* Auswahl des Ausgabegeräts */
+  #outputPanel { position:fixed; inset:0; z-index:5; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; padding:16px; }
+  #outputPanel > div { width:100%; max-width:460px; max-height:100%; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+  #outputPanel h3 { margin:0; }
+  #outputPanel p { margin:0; color:var(--dim); }
+
+  @media (max-height:700px) { .big { padding:8px; font-size:16px; } .next { padding:10px 16px; gap:4px; } .next button { padding:7px; font-size:16px; } .side { gap:8px; } }
+
+  @media (max-width:800px) {
+    .fade { display:none; } .vol { width:130px; } .vol input { width:70px; }
+    #stageView { height:auto; min-height:100vh; }
+    .stage-body { flex-direction:column; padding:16px; } .side { width:auto; }
+    #stageMain { min-height:260px; padding:20px; }
+    .chips { grid-template-columns:repeat(3, minmax(0,1fr)); padding:0 16px; }
+  }
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="bar">
-    <h1 id="title">CueKiste</h1>
-    <span id="wake" class="pill bad">Wachhalten wird gestartet …</span>
-    <button id="reopen" hidden></button>
-    <button id="open">Ordner öffnen</button>
-    <button id="pause">Play / Pause</button>
-    <button id="stop">Alles stoppen</button>
+<section id="startScreen">
+  <div class="head">
+    <h1>CueKiste</h1>
+    <button class="pill wake"></button>
+    <button class="langBtn"></button>
+    <button id="back" data-i18n="back" hidden></button>
   </div>
-  <div class="now">
-    <div class="card" id="running"><small>Läuft</small></div>
-    <div class="card"><small>Als Nächstes (markiert)</small><div id="next">–</div></div>
+  <div class="start-body">
+    <div class="start-load">
+      <h2 data-i18n="loadTitle"></h2>
+      <p data-i18n="loadText"></p>
+      <div class="drop">
+        <strong data-i18n="dropHere"></strong>
+        <span class="hint" data-i18n="or"></span>
+        <button id="choose" class="primary" data-i18n="choose"></button>
+      </div>
+      <div class="hint">MP3 · WAV · M4A · AAC · AIFF · OGG · OPUS · FLAC</div>
+    </div>
+    <div class="start-side">
+      <h3 data-i18n="recent"></h3>
+      <div id="recentList"></div>
+      <div id="recentHint" class="hint"></div>
+      <label class="check"><input type="checkbox" id="wakeCheck"><span data-i18n="wakeOption"></span></label>
+    </div>
   </div>
+  <div class="start-foot"><span class="version"></span><span data-i18n="ai"></span></div>
+</section>
+
+<div id="listView" hidden>
+  <div class="top">
+    <div class="bar">
+      <h1 id="title">CueKiste</h1>
+      <button class="pill wake"></button>
+      <button id="toStage" class="primary" data-i18n="stageMode"></button>
+      <button id="home" data-i18n="home"></button>
+      <button class="open" data-i18n="open"></button>
+      <button class="pauseBtn" data-i18n="playPause"></button>
+      <button class="stopBtn" data-i18n="stopAll"></button>
+      <button class="langBtn"></button>
+    </div>
+    <div class="tools">
+      <label class="master"><span data-i18n="master"></span><input type="range" id="master" min="0" max="100" step="1"><output id="masterOut"></output></label>
+      <button class="outputBtn"></button>
+      <div class="pager" id="pager" hidden><button class="prev">←</button><button class="nextPage">→</button><span id="pageInfo"></span></div>
+    </div>
+    <div class="now">
+      <div class="card" id="running"><small data-i18n="running"></small></div>
+      <div class="card"><small data-i18n="nextSelected"></small><div id="next">–</div></div>
+    </div>
+  </div>
+  <main>
+    <table>
+      <thead><tr><th class="key" data-i18n="key"></th><th data-i18n="name"></th><th class="time" data-i18n="duration"></th><th class="vol" data-i18n="volume"></th>
+        <th class="loop" data-i18n="loop"></th><th class="fade" data-i18n="fadeInCol"></th><th class="fade" data-i18n="fadeOutCol"></th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <footer id="listFoot"></footer>
 </div>
-<main>
-  <div id="empty">Ordner mit den Tondateien hier hineinziehen<br>oder oben auf „Ordner öffnen“ klicken.</div>
-  <table id="table" hidden>
-    <thead><tr><th class="key">Taste</th><th>Name</th><th class="time">Dauer</th><th class="vol">Lautstärke</th>
-      <th class="fade">Ein (s)</th><th class="fade">Aus (s)</th><th></th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-</main>
+
+<div id="stageView" hidden>
+  <div class="stage-head">
+    <strong data-i18n="stageMode"></strong>
+    <span id="stageInfo"></span>
+    <span class="spacer"></span>
+    <span id="stageMaster"></span>
+    <span id="stageOutput"></span>
+    <button class="pill wake"></button>
+    <button class="langBtn"></button>
+    <button id="toList" data-i18n="normalView"></button>
+  </div>
+  <div class="stage-body">
+    <div id="stageMain">
+      <div><div class="label" id="mainLabel"></div><div class="stage-title"><b id="mainNum"></b><span id="mainName"></span></div></div>
+      <div><div class="stage-time"><span id="mainPos"></span><span id="mainDur"></span></div><div class="stage-bar"><i id="mainBar"></i></div></div>
+    </div>
+    <div class="side">
+      <div class="next">
+        <div class="label" data-i18n="upNext"></div>
+        <div class="next-name" id="stageNext"></div>
+        <div class="hint" id="stageNextDur"></div>
+        <button id="stageStart" class="primary"><span data-i18n="start"></span><kbd>Enter</kbd></button>
+      </div>
+      <div id="stageOthers"></div>
+      <button class="big pauseBtn"><span data-i18n="pauseResume"></span><kbd data-i18n="space"></kbd></button>
+      <button class="stopBtn big"><span data-i18n="stopAll"></span><kbd>Esc</kbd></button>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="stage-foot" id="stageFoot"></div>
+</div>
+
+<div id="outputPanel" hidden><div></div></div>
 <div id="notice" hidden><span></span></div>
-<footer>
-  <span><kbd>1</kbd>–<kbd>9</kbd> Zeile starten</span>
-  <span><kbd>⇧</kbd>+<kbd>1</kbd>–<kbd>9</kbd> Zeile stoppen</span>
-  <span><kbd>Leertaste</kbd> Play/Pause</span>
-  <span><kbd>↑</kbd><kbd>↓</kbd> markieren</span>
-  <span><kbd>Enter</kbd> markierte starten</span>
-  <span><kbd>Esc</kbd> alles ausblenden, 2× sofort aus</span>
-  <span id="version"></span>
-  <span>Mit Hilfe von KI entwickelt (Claude)</span>
-</footer>
 <input type="file" id="picker" webkitdirectory multiple hidden>
 
 <script>
 "use strict";
-const VERSION = "1.0.1";
+const VERSION = "1.1.0";
 const AUDIO_EXT = /\.(mp3|wav|m4a|aac|aif|aiff|ogg|opus|flac)$/i;
 const DEFAULT_STOP_FADE = 0.8;   // Sekunden, wenn für die Datei kein Ausblenden eingestellt ist
 const DECLICK = 0.03;
+const PAGE_SIZE = 9;             // Tasten 1–9 gelten für die sichtbare Seite
+const RECENT_MAX = 5;
 const collator = new Intl.Collator("de", { numeric: true, sensitivity: "base" });
 const $ = id => document.getElementById(id);
 
 let ctx = null;
 let tracks = [];
 let voices = [];       // alles, was gerade läuft, pausiert ist oder ausblendet
-let selected = 0;
+let selected = 0;      // die sichtbare Seite ergibt sich immer aus der Markierung
 let folderName = "";
 let loadId = 0;
+let showStart = true;
+let sinkId = "", sinkLabel = "";   // tatsächlich verwendetes Ausgabegerät, "" = Standard
+
+/* ---------- Allgemeine Einstellungen ---------- */
+const prefs = { lang: /^de/i.test(navigator.language) ? "de" : "en", view: "list", master: 100, wake: true, sinkId: "", sinkLabel: "" };
+try { Object.assign(prefs, JSON.parse(localStorage.getItem("cuekiste:prefs") || "{}")); } catch {}
+function savePrefs() { try { localStorage.setItem("cuekiste:prefs", JSON.stringify(prefs)); } catch {} }
+
+/* ---------- Sprachen ---------- */
+const TEXT = {
+  de: {
+    back:"Zurück", loadTitle:"Tondateien laden", loadText:"Wähle den Ordner mit den Tonspuren für diese Vorstellung. Die Dateien werden vorab geladen, damit jeder Cue ohne Verzögerung startet.",
+    dropHere:"Ordner hierher ziehen", or:"oder", choose:"Ordner auswählen …", recent:"Zuletzt verwendet", recentEmpty:"Noch keine Ordner.",
+    recentUnsupported:"Ordner merken können sich nur Chrome und Edge.", files:"{n} Dateien", forget:"Aus der Liste entfernen", wakeOption:"Bildschirm und PC wach halten",
+    ai:"Mit Hilfe von KI entwickelt (Claude)", master:"Master", stageMode:"Bühnenmodus", normalView:"Normale Ansicht", home:"Startseite", open:"Ordner öffnen",
+    playPause:"Play / Pause", pauseResume:"Pause / Weiter", stopAll:"Alles stoppen", running:"Läuft", nextSelected:"Als Nächstes (markiert)", upNext:"Als Nächstes",
+    start:"Starten", space:"Leertaste", key:"Taste", name:"Name", duration:"Dauer", volume:"Lautstärke", loop:"Loop", fadeInCol:"Ein (s)", fadeOutCol:"Aus (s)",
+    fadeInLabel:"Einblenden in Sekunden", fadeOutLabel:"Ausblenden in Sekunden", stopTitle:"Ausblenden / Stopp", prevPage:"Vorherige Seite", nextPage:"Nächste Seite",
+    pageInfo:"Seite {p} von {n} · Tasten 1–9 = Cues {a}–{b}", stageInfo:"{folder} · {count} Cues · Seite {p} von {n}", percent:"{v} %",
+    loading:"lädt …", broken:"defekt", paused:"Pausiert", pausedSuffix:" (Pause)", fading:"Blendet aus", fadingSuffix:" (blendet aus)", ready:"Bereit", cue:"Cue {n}",
+    output:"Ausgabe: {name}", defaultOutput:"Standard", outputTitle:"Ausgabegerät", outputUnsupported:"Dieser Browser kann das Ausgabegerät nicht wechseln",
+    outputPermission:"Der Browser zeigt die Ausgabegeräte erst nach einer Mikrofon-Freigabe. CueKiste nimmt nichts auf und beendet den Zugriff sofort wieder.",
+    allow:"Freigabe erteilen", cancel:"Schließen", outputDenied:"Ohne Freigabe lassen sich die Ausgabegeräte nicht anzeigen", outputNone:"Keine weiteren Ausgabegeräte gefunden",
+    outputFailed:"Ausgabegerät konnte nicht verwendet werden", outputMissing:"Gespeichertes Ausgabegerät nicht verfügbar. Ton läuft über Standard.",
+    outputLost:"Achtung: Ausgabegerät getrennt. Ton läuft jetzt über Standard.", outputUnnamed:"Gerät {n}",
+    wakeOn:"● Bildschirm bleibt wach", wakeFail:"Achtung: PC kann einschlafen. Hier klicken.", wakeNone:"Achtung: Dieser Browser kann den PC nicht wach halten", wakeOff:"Wachhalten ist aus. Hier klicken.",
+    saveFailed:"Einstellungen konnten nicht gespeichert werden", isBroken:"„{name}“ ist defekt und kann nicht abgespielt werden", isLoading:"„{name}“ wird noch geladen",
+    noAudio:"In diesem Ordner liegen keine Tondateien", someBroken:"Achtung: {n} Datei(en) defekt oder nicht unterstützt (rot markiert)",
+    gone:"Der Ordner ist nicht mehr erreichbar. Bitte neu auswählen.", needFolder:"Bitte einen ganzen Ordner hineinziehen", readFailed:"Ordner konnte nicht gelesen werden. Bitte „Ordner öffnen“ benutzen.",
+    inputActive:"Eingabefeld aktiv: Tasten sind gesperrt. Enter zum Verlassen.", fallbackFolder:"Töne",
+    hStart:"Zeile starten", hStop:"Zeile stoppen", hPlay:"Pause / Weiter", hSelect:"markieren", hPage:"Seite wechseln", hEnter:"markierte starten", hEsc:"alles ausblenden, 2× sofort aus"
+  },
+  en: {
+    back:"Back", loadTitle:"Load sound files", loadText:"Choose the folder with the sound files for this show. They are loaded up front so every cue starts without delay.",
+    dropHere:"Drop a folder here", or:"or", choose:"Choose folder …", recent:"Recently used", recentEmpty:"No folders yet.",
+    recentUnsupported:"Only Chrome and Edge can remember folders.", files:"{n} files", forget:"Remove from list", wakeOption:"Keep screen and computer awake",
+    ai:"Built with AI assistance (Claude)", master:"Master", stageMode:"Stage mode", normalView:"Normal view", home:"Start page", open:"Open folder",
+    playPause:"Play / Pause", pauseResume:"Pause / Resume", stopAll:"Stop all", running:"Playing", nextSelected:"Up next (selected)", upNext:"Up next",
+    start:"Start", space:"Space", key:"Key", name:"Name", duration:"Length", volume:"Volume", loop:"Loop", fadeInCol:"In (s)", fadeOutCol:"Out (s)",
+    fadeInLabel:"Fade-in in seconds", fadeOutLabel:"Fade-out in seconds", stopTitle:"Fade out / stop", prevPage:"Previous page", nextPage:"Next page",
+    pageInfo:"Page {p} of {n} · keys 1–9 = cues {a}–{b}", stageInfo:"{folder} · {count} cues · page {p} of {n}", percent:"{v}%",
+    loading:"loading …", broken:"broken", paused:"Paused", pausedSuffix:" (paused)", fading:"Fading out", fadingSuffix:" (fading out)", ready:"Ready", cue:"cue {n}",
+    output:"Output: {name}", defaultOutput:"Default", outputTitle:"Output device", outputUnsupported:"This browser cannot switch the output device",
+    outputPermission:"The browser only lists output devices after you grant microphone access. CueKiste records nothing and releases the microphone immediately.",
+    allow:"Grant access", cancel:"Close", outputDenied:"Output devices cannot be listed without permission", outputNone:"No other output devices found",
+    outputFailed:"Could not use that output device", outputMissing:"Saved output device not available. Using the default.",
+    outputLost:"Warning: output device disconnected. Sound now uses the default.", outputUnnamed:"Device {n}",
+    wakeOn:"● Screen stays awake", wakeFail:"Warning: computer may sleep. Click here.", wakeNone:"Warning: this browser cannot keep the computer awake", wakeOff:"Keep-awake is off. Click here.",
+    saveFailed:"Settings could not be saved", isBroken:"“{name}” is broken and cannot be played", isLoading:"“{name}” is still loading",
+    noAudio:"There are no sound files in this folder", someBroken:"Warning: {n} file(s) broken or unsupported (marked red)",
+    gone:"That folder can no longer be reached. Please choose it again.", needFolder:"Please drop a whole folder", readFailed:"Could not read the folder. Please use “Open folder”.",
+    inputActive:"Input field active: keys are locked. Press Enter to leave.", fallbackFolder:"Sounds",
+    hStart:"start row", hStop:"stop row", hPlay:"pause / resume", hSelect:"select", hPage:"change page", hEnter:"start selected", hEsc:"fade out all, 2× cut"
+  }
+};
+function tr(key, vars = {}) {
+  return (TEXT[prefs.lang] || TEXT.en)[key].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+}
 
 function audio() {
-  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
+    if (prefs.sinkId && ctx.setSinkId) {
+      setOutput(prefs.sinkId, prefs.sinkLabel).then(ok => { if (!ok) notice(tr("outputMissing"), 10000); });
+    }
+  }
   return ctx;
 }
 function unlockAudio() { if (ctx && ctx.state !== "running") ctx.resume().catch(() => {}); }
@@ -121,7 +344,7 @@ function unlockAudio() { if (ctx && ctx.state !== "running") ctx.resume().catch(
 /* ---------- Einstellungen pro Datei ---------- */
 const settingsKey = name => `cuekiste:v1:${folderName}/${name}`;
 function loadSettings(name) {
-  const s = { vol: 100, fadeIn: 0, fadeOut: 0 };
+  const s = { vol: 100, fadeIn: 0, fadeOut: 0, loop: false };
   try { Object.assign(s, JSON.parse(localStorage.getItem(settingsKey(name))
       || localStorage.getItem(`tonpult:v1:${folderName}/${name}`)   // Vorversion
       || "{}")); } catch {}
@@ -129,33 +352,45 @@ function loadSettings(name) {
 }
 function saveSettings(track) {
   try { localStorage.setItem(settingsKey(track.name), JSON.stringify(track.settings)); }
-  catch { notice("Einstellungen konnten nicht gespeichert werden"); }
+  catch { notice(tr("saveFailed")); }
 }
 
 /* ---------- Wiedergabe ---------- */
+// Lautstärke der Datei mal Master.
+const gainOf = track => (track.settings.vol / 100) * (prefs.master / 100);
+function applyVolumes() {
+  voices.filter(v => v.state !== "paused").forEach(v => v.volume.gain.setTargetAtTime(gainOf(v.track), ctx.currentTime, 0.02));
+}
+
+// Position in der Datei in Sekunden. Bei Loops beginnt sie mit jeder Runde wieder bei 0.
 function position(v) {
   if (v.state === "paused") return v.pos;
-  return Math.min(v.track.buffer.duration, v.pos + ctx.currentTime - v.startedAt);
+  const p = v.pos + ctx.currentTime - v.startedAt, dur = v.track.buffer.duration;
+  return v.looping ? p % dur : Math.min(dur, p);
 }
 
 // Startet die Quelle eines Voice ab v.pos. Pausieren geht in Web Audio nur über Stoppen und neu Starten.
 function run(v) {
   const buffer = v.track.buffer, dur = buffer.duration, p = v.pos, t = ctx.currentTime;
-  const { fadeIn, fadeOut } = v.track.settings;
+  const { fadeIn, fadeOut, loop } = v.track.settings;
   const src = ctx.createBufferSource();
   src.buffer = buffer;
-  const gIn = ctx.createGain(), gOut = ctx.createGain(), gStop = ctx.createGain();
-  src.connect(gIn).connect(gOut).connect(gStop).connect(v.volume);
+  src.loop = !!loop;
+  const gIn = ctx.createGain(), gOut = ctx.createGain(), gStop = ctx.createGain(), volume = ctx.createGain();
+  // Der Lautstärkeknoten entsteht bei jedem Start neu, damit der Pegel ab dem ersten Moment stimmt.
+  volume.gain.value = gainOf(v.track);
+  src.connect(gIn).connect(gOut).connect(gStop).connect(volume).connect(ctx.destination);
 
-  if (p < fadeIn) {
-    gIn.gain.setValueAtTime(p / fadeIn, t);
-    gIn.gain.linearRampToValueAtTime(1, t + fadeIn - p);
-  } else if (p > 0) {
+  // Eingeblendet wird nur am Anfang, nicht bei jeder Loop-Runde. Deshalb zählt die gesamte gespielte Zeit.
+  if (v.played < fadeIn) {
+    gIn.gain.setValueAtTime(v.played / fadeIn, t);
+    gIn.gain.linearRampToValueAtTime(1, t + fadeIn - v.played);
+  } else if (v.played > 0) {
     gIn.gain.setValueAtTime(0, t);
     gIn.gain.linearRampToValueAtTime(1, t + DECLICK);
   }
   const fo = Math.min(fadeOut, dur);
-  if (fo > 0) {
+  if (fo > 0 && !loop) {
     const end = t + dur - p, fadeStart = dur - fo;
     if (p < fadeStart) {
       gOut.gain.setValueAtTime(1, t);
@@ -167,7 +402,7 @@ function run(v) {
   }
   src.onended = () => { if (v.src === src) remove(v); };
   src.start(t, p);
-  Object.assign(v, { src, stopGain: gStop, startedAt: t, state: "playing" });
+  Object.assign(v, { src, volume, stopGain: gStop, startedAt: t, looping: !!loop, state: "playing" });
 }
 
 function rampDownAndStop(v, seconds) {
@@ -196,22 +431,20 @@ function stopVoice(v, instant = false) {
 function start(index) {
   const track = tracks[index];
   if (!track) return;
-  if (!track.buffer) return notice(track.error ? `„${track.name}“ ist defekt und kann nicht abgespielt werden`
-                                               : `„${track.name}“ wird noch geladen`);
+  if (!track.buffer) return notice(tr(track.error ? "isBroken" : "isLoading", { name: track.name }));
   unlockAudio();
   // Dieselbe Datei läuft nie doppelt: alte Instanz kurz abschneiden. Andere Dateien laufen weiter.
   voices.filter(v => v.track === track).forEach(v => stopVoice(v, true));
-  const volume = ctx.createGain();
-  volume.gain.value = track.settings.vol / 100;
-  volume.connect(ctx.destination);
-  const v = { track, volume, pos: 0 };
+  const v = { track, pos: 0, played: 0 };
   voices.push(v);
   run(v);
   select(index + 1);
 }
 
 function pauseVoice(v) {
-  v.pos = position(v);
+  const pos = position(v);
+  v.played += ctx.currentTime - v.startedAt;
+  v.pos = pos;
   rampDownAndStop(v, DECLICK);
   v.src = null;
   v.state = "paused";
@@ -240,26 +473,35 @@ function stopAll() {
   else voices.slice().forEach(v => stopVoice(v, true));
 }
 
+function setLoop(track, on) {
+  track.settings.loop = on;
+  saveSettings(track);
+  voices.filter(v => v.track === track && v.state === "playing").forEach(v => { pauseVoice(v); run(v); });
+  render();
+}
+
 function stopTrack(index) {
   voices.filter(v => v.track === tracks[index]).forEach(v => stopVoice(v, v.state === "stopping"));
 }
 
 /* ---------- Ordner laden ---------- */
-async function loadFolder(name, files) {
+async function loadFolder(name, files, handle = null) {
   const list = files.filter(f => AUDIO_EXT.test(f.name) && !f.name.startsWith("."))
                     .sort((a, b) => collator.compare(a.name, b.name));
-  if (!list.length) return notice("In diesem Ordner liegen keine Tondateien");
+  if (!list.length) return notice(tr("noAudio"));
   const id = ++loadId;
   voices.slice().forEach(v => { if (v.src) { v.src.onended = null; v.src.stop(); } v.volume.disconnect(); });
   voices = [];
   folderName = name;
   tracks = list.map(file => ({ name: file.name, file, buffer: null, error: false, settings: loadSettings(file.name) }));
   selected = 0;
-  $("title").textContent = name;
-  document.title = `${name} – CueKiste`;
+  showStart = false;
   audio(); unlockAudio();
   buildRows();
+  showScreen();
+  scrollTo(0, 0);
   keepAwake();
+  if (handle) remember(handle, list.length);
   for (const track of tracks) {
     try {
       const data = await track.file.arrayBuffer();
@@ -271,16 +513,16 @@ async function loadFolder(name, files) {
     render();
   }
   const broken = tracks.filter(t => t.error).length;
-  if (broken) notice(`Achtung: ${broken} Datei(en) defekt oder nicht unterstützt (rot markiert)`, 8000);
+  if (broken) notice(tr("someBroken", { n: broken }), 8000);
 }
 
 async function loadFromHandle(handle) {
   const files = [];
   for await (const entry of handle.values()) if (entry.kind === "file") files.push(await entry.getFile());
-  await loadFolder(handle.name, files);
+  await loadFolder(handle.name, files, handle);
 }
 
-async function loadFromEntry(dir) {
+async function loadFromEntry(dir, handle) {
   const reader = dir.createReader(), entries = [];
   for (;;) {
     const batch = await new Promise((ok, fail) => reader.readEntries(ok, fail));
@@ -288,49 +530,73 @@ async function loadFromEntry(dir) {
     entries.push(...batch);
   }
   const files = await Promise.all(entries.filter(e => e.isFile).map(e => new Promise((ok, fail) => e.file(ok, fail))));
-  await loadFolder(dir.name, files);
+  await loadFolder(dir.name, files, handle);
 }
 
-// Chrome und Edge können sich den Ordner merken (Handle in IndexedDB). Andere Browser wählen ihn jedes Mal neu.
+// Chrome und Edge können sich Ordner merken (Handles in IndexedDB). Andere Browser wählen sie jedes Mal neu.
 function db(mode, action) {
   return new Promise((ok, fail) => {
     const open = indexedDB.open("cuekiste", 1);
     open.onupgradeneeded = () => open.result.createObjectStore("kv");
     open.onerror = () => fail(open.error);
     open.onsuccess = () => {
-      const tx = open.result.transaction("kv", mode), req = action(tx.objectStore("kv"));
-      tx.oncomplete = () => { open.result.close(); ok(req.result); };
-      tx.onerror = () => fail(tx.error);
+      try {
+        const tx = open.result.transaction("kv", mode), req = action(tx.objectStore("kv"));
+        tx.oncomplete = () => { open.result.close(); ok(req.result); };
+        tx.onerror = tx.onabort = () => { open.result.close(); fail(tx.error); };
+      } catch (e) { open.result.close(); fail(e); }
     };
   });
 }
-const remember = handle => db("readwrite", s => s.put(handle, "folder")).catch(() => {});
+async function getRecent() {
+  const list = await db("readonly", s => s.get("recent")).catch(() => null);
+  if (list) return list;
+  const old = await db("readonly", s => s.get("folder")).catch(() => null);   // bis Version 1.0.1
+  return old ? [{ handle: old, name: old.name, count: null }] : [];
+}
+const putRecent = list => db("readwrite", s => s.put(list, "recent"));
+async function remember(handle, count) {
+  try {
+    const rest = [];
+    for (const item of await getRecent()) if (!(await item.handle.isSameEntry(handle))) rest.push(item);
+    await putRecent([{ handle, name: handle.name, count }, ...rest].slice(0, RECENT_MAX));
+  } catch {}
+  renderRecent();
+}
 
-async function offerLastFolder() {
-  if (!window.showDirectoryPicker) return;
-  const handle = await db("readonly", s => s.get("folder")).catch(() => null);
-  if (!handle) return;
-  const button = $("reopen");
-  button.textContent = `Zuletzt: ${handle.name}`;
-  button.hidden = false;
-  button.onclick = async () => {
-    try {
-      audio(); unlockAudio();
-      if (await handle.requestPermission({ mode: "read" }) !== "granted") return;
-      await loadFromHandle(handle);
-      button.hidden = true;
-    } catch { notice("Der Ordner ist nicht mehr erreichbar. Bitte neu auswählen."); }
-  };
+async function renderRecent() {
+  const supported = !!window.showDirectoryPicker;
+  const list = supported ? await getRecent() : [];
+  $("recentHint").textContent = !supported ? tr("recentUnsupported") : list.length ? "" : tr("recentEmpty");
+  $("recentList").replaceChildren(...list.map((item, i) => {
+    const line = document.createElement("div");
+    line.className = "recent";
+    line.innerHTML = `<button class="go"><span></span><span></span></button><button class="forget">×</button>`;
+    const [go, forget] = line.children;
+    go.children[0].textContent = item.name;
+    go.children[1].textContent = item.count ? tr("files", { n: item.count }) : "";
+    forget.title = tr("forget");
+    forget.setAttribute("aria-label", `${tr("forget")}: ${item.name}`);
+    go.onclick = async () => {
+      try {
+        audio(); unlockAudio();
+        if (await item.handle.requestPermission({ mode: "read" }) !== "granted") return;
+        await loadFromHandle(item.handle);
+      } catch { notice(tr("gone")); }
+    };
+    forget.onclick = async () => {
+      await putRecent(list.filter((_, k) => k !== i)).catch(() => {});
+      renderRecent();
+    };
+    return line;
+  }));
 }
 
 async function chooseFolder() {
   audio(); unlockAudio();
   if (!window.showDirectoryPicker) return $("picker").click();
   try {
-    const handle = await window.showDirectoryPicker({ id: "cuekiste", mode: "read" });
-    remember(handle);
-    $("reopen").hidden = true;
-    await loadFromHandle(handle);
+    await loadFromHandle(await window.showDirectoryPicker({ id: "cuekiste", mode: "read" }));
   } catch (e) {
     if (e.name !== "AbortError") $("picker").click();
   }
@@ -340,7 +606,7 @@ $("picker").addEventListener("change", e => {
   const all = Array.from(e.target.files);
   if (!all.length) return;
   const top = all.filter(f => f.webkitRelativePath.split("/").length <= 2);
-  loadFolder(all[0].webkitRelativePath.split("/")[0] || "Töne", top);
+  loadFolder(all[0].webkitRelativePath.split("/")[0] || tr("fallbackFolder"), top);
   e.target.value = "";
 });
 
@@ -354,48 +620,78 @@ addEventListener("drop", async e => {
   // Beides muss vor dem ersten await abgefragt werden, danach ist dataTransfer leer.
   const entry = item.webkitGetAsEntry && item.webkitGetAsEntry();
   const handlePromise = item.getAsFileSystemHandle ? item.getAsFileSystemHandle().catch(() => null) : null;
-  if (!entry || !entry.isDirectory) return notice("Bitte einen ganzen Ordner hineinziehen");
+  if (!entry || !entry.isDirectory) return notice(tr("needFolder"));
   audio(); unlockAudio();
   const handle = await handlePromise;
-  if (handle) { remember(handle); $("reopen").hidden = true; }
-  loadFromEntry(entry).catch(() => notice("Ordner konnte nicht gelesen werden. Bitte „Ordner öffnen“ benutzen."));
+  loadFromEntry(entry, handle).catch(() => notice(tr("readFailed")));
 });
 
 /* ---------- Oberfläche ---------- */
+const pageOf = i => Math.floor(i / PAGE_SIZE);
+const pageCount = () => Math.max(1, Math.ceil(tracks.length / PAGE_SIZE));
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+// Im Bühnenmodus ohne Endung und ohne führende Sortiernummer ("04_Regen.mp3" -> "Regen").
+const cueName = track => {
+  const base = track.name.replace(AUDIO_EXT, "");
+  return base.replace(/^\d+\s*[_.]\s*|^\d+\s+-\s+/, "") || base;
+};
+function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
+
 function select(index) {
   if (!tracks.length) return;
   selected = Math.max(0, Math.min(tracks.length - 1, index));
   render();
-  tracks[selected].row.scrollIntoView({ block: "nearest" });
+  scrollToSelected();
+}
+function scrollToSelected() {
+  if (!showStart && prefs.view === "list" && tracks[selected]) tracks[selected].row.scrollIntoView({ block: "nearest" });
+}
+function changePage(step) {
+  const page = pageOf(selected) + step;
+  if (page >= 0 && page < pageCount()) select(page * PAGE_SIZE);
 }
 
-const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function showScreen() {
+  if (!tracks.length) showStart = true;
+  $("startScreen").hidden = !showStart;
+  $("listView").hidden = showStart || prefs.view !== "list";
+  $("stageView").hidden = showStart || prefs.view !== "stage";
+  $("back").hidden = !tracks.length;
+  document.title = tracks.length ? `${folderName} – CueKiste` : "CueKiste";
+  if (tracks.length) $("title").textContent = folderName;
+  render();
+  scrollToSelected();
+}
+function setView(view) { prefs.view = view; savePrefs(); showScreen(); }
 
 function buildRows() {
-  $("empty").hidden = true;
-  $("table").hidden = false;
   $("rows").replaceChildren(...tracks.map((track, i) => {
     const row = document.createElement("tr");
     row.innerHTML = `
-      <td class="key">${i < 9 ? i + 1 : ""}</td>
+      <td class="key"></td>
       <td><div class="name"></div><div class="progress"><i></i></div></td>
       <td class="time">…</td>
-      <td class="vol"><input type="range" min="0" max="150" step="1" aria-label="Lautstärke"><output></output></td>
-      <td class="fade"><input type="number" min="0" max="60" step="0.5" data-key="fadeIn" aria-label="Einblenden in Sekunden"></td>
-      <td class="fade"><input type="number" min="0" max="60" step="0.5" data-key="fadeOut" aria-label="Ausblenden in Sekunden"></td>
-      <td class="actions"><button data-act="play">▶</button> <button data-act="stop" title="Ausblenden / Stopp">■</button></td>`;
+      <td class="vol"><input type="range" min="0" max="150" step="1" aria-label="${tr("volume")}"><output></output></td>
+      <td class="loop"><input type="checkbox" aria-label="${tr("loop")}"></td>
+      <td class="fade"><input type="number" min="0" max="60" step="0.5" data-key="fadeIn" aria-label="${tr("fadeInLabel")}"></td>
+      <td class="fade"><input type="number" min="0" max="60" step="0.5" data-key="fadeOut" aria-label="${tr("fadeOutLabel")}"></td>
+      <td class="actions"><button data-act="play">▶</button> <button data-act="stop" title="${tr("stopTitle")}">■</button></td>`;
     row.querySelector(".name").textContent = track.name;
 
     const slider = row.querySelector("input[type=range]"), out = row.querySelector("output");
     slider.value = track.settings.vol;
-    out.textContent = `${track.settings.vol} %`;
+    out.textContent = tr("percent", { v: track.settings.vol });
     slider.addEventListener("input", () => {
       track.settings.vol = Number(slider.value);
-      out.textContent = `${slider.value} %`;
-      voices.filter(v => v.track === track).forEach(v => v.volume.gain.setTargetAtTime(slider.value / 100, ctx.currentTime, 0.02));
+      out.textContent = tr("percent", { v: slider.value });
+      applyVolumes();
       saveSettings(track);
     });
     slider.addEventListener("change", () => slider.blur());
+
+    const loop = row.querySelector("input[type=checkbox]");
+    loop.checked = !!track.settings.loop;
+    loop.addEventListener("change", () => { setLoop(track, loop.checked); loop.blur(); });
 
     row.querySelectorAll("input[type=number]").forEach(input => {
       input.value = track.settings[input.dataset.key];
@@ -403,7 +699,7 @@ function buildRows() {
         track.settings[input.dataset.key] = Math.max(0, Math.min(60, Number(input.value) || 0));
         saveSettings(track);
       });
-      input.addEventListener("focus", () => notice("Eingabefeld aktiv: Tasten sind gesperrt. Enter zum Verlassen.", 0));
+      input.addEventListener("focus", () => notice(tr("inputActive"), 0));
       input.addEventListener("blur", () => { input.value = track.settings[input.dataset.key]; hideNotice(); });
     });
 
@@ -420,40 +716,224 @@ function buildRows() {
     track.row = row;
     return row;
   }));
-  render();
-  scrollTo(0, 0);
 }
 
+const voiceOf = track => {
+  const mine = voices.filter(v => v.track === track);
+  return mine.find(x => x.state !== "stopping") || mine[0];
+};
+
 function render() {
+  if (showStart || !tracks.length) return;
+  if (prefs.view === "stage") renderStage(); else renderList();
+}
+
+function renderList() {
+  const page = pageOf(selected), pages = pageCount();
   for (const [i, track] of tracks.entries()) {
-    const mine = voices.filter(v => v.track === track);
-    const v = mine.find(x => x.state !== "stopping") || mine[0];
-    const row = track.row;
+    const v = voiceOf(track), row = track.row;
     row.classList.toggle("selected", i === selected);
     row.classList.toggle("playing", !!v && v.state !== "paused");
     row.classList.toggle("paused", !!v && v.state === "paused");
     row.classList.toggle("broken", track.error);
+    setText(row.querySelector(".key"), pageOf(i) === page ? String(i % PAGE_SIZE + 1) : "");
     const pos = v ? position(v) : 0;
     row.querySelector(".progress i").style.width = v ? `${100 * pos / track.buffer.duration}%` : "0";
-    row.querySelector(".time").textContent =
-      track.error ? "defekt" : !track.buffer ? "lädt …" : v ? `-${clock(Math.ceil(track.buffer.duration - pos))}` : clock(Math.round(track.buffer.duration));
+    setText(row.querySelector(".time"),
+      track.error ? tr("broken") : !track.buffer ? tr("loading") : v ? `-${clock(Math.ceil(track.buffer.duration - pos))}` : clock(Math.round(track.buffer.duration)));
   }
+  $("pager").hidden = pages < 2;
+  setText($("pageInfo"), tr("pageInfo", { p: page + 1, n: pages, a: page * PAGE_SIZE + 1, b: Math.min(tracks.length, (page + 1) * PAGE_SIZE) }));
   renderRunning();
-  $("next").textContent = tracks[selected] ? tracks[selected].name : "–";
+  setText($("next"), tracks[selected].name);
 }
 
 function renderRunning() {
   const lines = voices.map(v => {
     const rest = clock(Math.ceil(v.track.buffer.duration - position(v)));
-    const suffix = v.state === "paused" ? " (Pause)" : v.state === "stopping" ? " (blendet aus)" : "";
+    const suffix = (v.looping ? " · Loop" : "") + (v.state === "paused" ? tr("pausedSuffix") : v.state === "stopping" ? tr("fadingSuffix") : "");
     return { state: v.state, text: `${v.track.name}  -${rest}${suffix}` };
   });
   const card = $("running");
   while (card.children.length - 1 > lines.length) card.lastElementChild.remove();
   while (card.children.length - 1 < Math.max(lines.length, 1)) card.append(document.createElement("div"));
-  if (!lines.length) { card.lastElementChild.textContent = "–"; card.lastElementChild.className = "stopping"; return; }
-  lines.forEach((l, i) => { card.children[i + 1].textContent = l.text; card.children[i + 1].className = l.state; });
+  if (!lines.length) { setText(card.lastElementChild, "–"); card.lastElementChild.className = "stopping"; return; }
+  lines.forEach((l, i) => { setText(card.children[i + 1], l.text); card.children[i + 1].className = l.state; });
 }
+
+const stateLabel = v => (v.state === "paused" ? tr("paused") : v.state === "stopping" ? tr("fading") : tr("running")) + (v.looping ? " · Loop" : "");
+const timeOf = v => `${clock(position(v))} / ${clock(Math.round(v.track.buffer.duration))}`;
+
+function renderStage() {
+  const page = pageOf(selected), pages = pageCount();
+  setText($("stageInfo"), tr("stageInfo", { folder: folderName, count: tracks.length, p: page + 1, n: pages }));
+  setText($("stageMaster"), prefs.master < 100 ? `${tr("master")} ${tr("percent", { v: prefs.master })}` : "");
+  setText($("stageOutput"), sinkId ? tr("output", { name: sinkLabel }) : "");
+
+  // Groß angezeigt wird der zuletzt gestartete laufende Ton, sonst ein pausierter, sonst ein ausblendender.
+  const last = state => voices.filter(v => v.state === state).pop();
+  const main = last("playing") || last("paused") || last("stopping");
+  $("stageMain").className = main ? main.state : "idle";
+  setText($("mainLabel"), main ? stateLabel(main) : tr("ready"));
+  setText($("mainNum"), main ? String(tracks.indexOf(main.track) + 1) : "");
+  setText($("mainName"), main ? cueName(main.track) : "–");
+  setText($("mainPos"), main ? clock(position(main)) : "0:00");
+  setText($("mainDur"), main ? `/ ${clock(Math.round(main.track.buffer.duration))}` : "");
+  $("mainBar").style.width = main ? `${100 * position(main) / main.track.buffer.duration}%` : "0";
+
+  const others = voices.filter(v => v !== main), box = $("stageOthers");
+  while (box.children.length > others.length) box.lastElementChild.remove();
+  while (box.children.length < others.length) {
+    const card = document.createElement("div");
+    card.innerHTML = `<div class="label"></div><div class="voice-name"></div><div class="voice-time"></div>`;
+    box.append(card);
+  }
+  others.forEach((v, i) => {
+    const card = box.children[i];
+    card.className = `voice ${v.state}`;
+    setText(card.children[0], stateLabel(v));
+    setText(card.children[1], `${tracks.indexOf(v.track) + 1} ${cueName(v.track)}`);
+    setText(card.children[2], timeOf(v));
+  });
+
+  const next = tracks[selected];
+  setText($("stageNext"), `${selected + 1} ${cueName(next)}`);
+  setText($("stageNextDur"), next.error ? tr("broken") : !next.buffer ? tr("loading") : clock(Math.round(next.buffer.duration)) + (next.settings.loop ? " · Loop" : ""));
+
+  [...$("chips").children].forEach((chip, n) => {
+    const i = page * PAGE_SIZE + n, track = tracks[i];
+    chip.disabled = !track;
+    if (!track) return;
+    const v = voiceOf(track);
+    chip.className = ["chip", v && (v.state === "paused" ? "paused" : "playing"), i === selected && "selected", track.error && "broken"].filter(Boolean).join(" ");
+    const [num, label] = chip.children;
+    setText(num.firstChild, String(n + 1));
+    setText(num.lastChild, page ? tr("cue", { n: i + 1 }) : "");
+    setText(label, cueName(track));
+    chip.title = track.name;
+  });
+}
+
+for (let n = 0; n < PAGE_SIZE; n++) {
+  const chip = document.createElement("button");
+  chip.className = "chip";
+  chip.innerHTML = "<b><span></span><small></small></b><span></span>";
+  chip.onclick = () => select(pageOf(selected) * PAGE_SIZE + n);
+  $("chips").append(chip);
+}
+
+function renderFooters() {
+  const k = (...keys) => keys.map(x => `<kbd>${x}</kbd>`);
+  const hints = [
+    [k("1", "9").join("–"), "hStart"], [`${k("⇧")}+${k("1", "9").join("–")}`, "hStop"], [k(tr("space")).join(""), "hPlay"],
+    [k("↑", "↓").join(""), "hSelect"], [k("←", "→").join(""), "hPage"], [k("Enter").join(""), "hEnter"], [k("Esc").join(""), "hEsc"]
+  ].map(([keys, text]) => `<span>${keys} ${tr(text)}</span>`);
+  const tail = `<span>CueKiste ${VERSION}</span><span>${tr("ai")}</span>`;
+  $("listFoot").innerHTML = hints.join("") + tail;
+  // Im Bühnenmodus nur das Nötigste.
+  $("stageFoot").innerHTML = hints.filter((_, i) => ![1, 3].includes(i)).join("") + tail;
+}
+
+function applyLanguage() {
+  document.documentElement.lang = prefs.lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = tr(el.dataset.i18n));
+  document.querySelectorAll(".langBtn").forEach(b => { b.textContent = prefs.lang === "de" ? "English" : "Deutsch"; b.lang = prefs.lang === "de" ? "en" : "de"; });
+  document.querySelector(".prev").title = tr("prevPage");
+  document.querySelector(".nextPage").title = tr("nextPage");
+  document.querySelector(".version").textContent = `CueKiste ${VERSION}`;
+  renderFooters();
+  showMaster();
+  showOutput();
+  showWake();
+  renderRecent();
+  if (tracks.length) buildRows();
+  showScreen();
+}
+
+/* ---------- Master-Lautstärke ---------- */
+function showMaster() {
+  $("master").value = prefs.master;
+  $("masterOut").textContent = tr("percent", { v: prefs.master });
+}
+$("master").addEventListener("input", () => {
+  prefs.master = Number($("master").value);
+  applyVolumes();
+  savePrefs();
+  showMaster();
+});
+$("master").addEventListener("change", () => $("master").blur());
+
+/* ---------- Ausgabegerät ---------- */
+const canSwitchOutput = !!(window.AudioContext && AudioContext.prototype.setSinkId && navigator.mediaDevices);
+function showOutput() {
+  document.querySelectorAll(".outputBtn").forEach(b => {
+    b.textContent = tr("output", { name: sinkId ? sinkLabel : tr("defaultOutput") });
+    b.disabled = !canSwitchOutput;
+    b.title = canSwitchOutput ? tr("outputTitle") : tr("outputUnsupported");
+  });
+}
+async function setOutput(id, label) {
+  try {
+    await audio().setSinkId(id);
+    sinkId = id; sinkLabel = id ? label : "";
+    showOutput(); render();
+    return true;
+  } catch { return false; }
+}
+const outputDevices = async () => (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audiooutput" && d.deviceId);
+
+function panel(text, buttons) {
+  const box = $("outputPanel").firstElementChild;
+  const title = document.createElement("h3"), info = document.createElement("p");
+  title.textContent = tr("outputTitle");
+  info.textContent = text;
+  info.hidden = !text;
+  box.replaceChildren(title, info, ...buttons.map(([label, action, primary]) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    if (primary) b.className = "primary";
+    b.onclick = action;
+    return b;
+  }));
+  $("outputPanel").hidden = false;
+}
+const closePanel = () => { $("outputPanel").hidden = true; };
+
+async function chooseOutput() {
+  const devices = await outputDevices().catch(() => []);
+  if (!devices.some(d => d.label)) return panel(tr("outputPermission"), [[tr("allow"), askForOutputs, true], [tr("cancel"), closePanel]]);
+  listOutputs(devices);
+}
+async function askForOutputs() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach(track => track.stop());
+  } catch { closePanel(); return notice(tr("outputDenied")); }
+  listOutputs(await outputDevices());
+}
+function listOutputs(devices) {
+  const others = devices.filter(d => d.deviceId !== "default");
+  const choose = async (id, label) => {
+    closePanel();
+    if (!(await setOutput(id, label))) return notice(tr("outputFailed"));
+    prefs.sinkId = sinkId; prefs.sinkLabel = sinkLabel; savePrefs();
+  };
+  const button = (id, label) => [(id === sinkId ? "● " : "") + label, () => choose(id, label), id === sinkId];
+  panel(others.length ? "" : tr("outputNone"), [
+    button("", tr("defaultOutput")),
+    ...others.map((d, i) => button(d.deviceId, d.label || tr("outputUnnamed", { n: i + 1 }))),
+    [tr("cancel"), closePanel]
+  ]);
+}
+// Wird das gewählte Gerät abgezogen, geht der Ton sichtbar auf den Standardausgang zurück.
+if (canSwitchOutput) navigator.mediaDevices.addEventListener("devicechange", async () => {
+  if (!sinkId) return;
+  const devices = await outputDevices().catch(() => []);
+  if (devices.length && !devices.some(d => d.deviceId === sinkId)) {
+    await setOutput("", "");
+    notice(tr("outputLost"), 15000);
+  }
+});
 
 let noticeTimer = 0;
 function notice(text, ms = 3500) {
@@ -473,13 +953,12 @@ function hideNotice() { $("notice").hidden = true; }
 let wakeLock = null, wakePending = false;
 function showWake() {
   const ok = !!wakeLock && !wakeLock.released;
-  $("wake").className = `pill ${ok ? "ok" : "bad"}`;
-  $("wake").textContent = ok ? "● Bildschirm bleibt wach"
-    : navigator.wakeLock ? "Achtung: PC kann einschlafen. Hier klicken."
-    : "Achtung: Dieser Browser kann den PC nicht wach halten";
+  const [state, text] = !prefs.wake ? ["off", "wakeOff"] : ok ? ["ok", "wakeOn"] : ["bad", navigator.wakeLock ? "wakeFail" : "wakeNone"];
+  document.querySelectorAll(".wake").forEach(pill => { pill.className = `pill wake ${state}`; setText(pill, tr(text)); });
+  $("wakeCheck").checked = prefs.wake;
 }
 async function keepAwake() {
-  if (navigator.wakeLock && !wakePending && document.visibilityState === "visible" && (!wakeLock || wakeLock.released)) {
+  if (prefs.wake && navigator.wakeLock && !wakePending && document.visibilityState === "visible" && (!wakeLock || wakeLock.released)) {
     wakePending = true;
     try {
       wakeLock = await navigator.wakeLock.request("screen");
@@ -487,8 +966,10 @@ async function keepAwake() {
     } catch {}
     wakePending = false;
   }
+  if (!prefs.wake && wakeLock && !wakeLock.released) await wakeLock.release().catch(() => {});
   showWake();
 }
+function setWake(on) { prefs.wake = on; savePrefs(); keepAwake(); }
 document.addEventListener("visibilitychange", keepAwake);
 addEventListener("pointerdown", keepAwake);
 setInterval(keepAwake, 10000);
@@ -501,13 +982,18 @@ addEventListener("keydown", e => {
   }
   if ((e.metaKey || e.ctrlKey) && e.code === "KeyO") { e.preventDefault(); chooseFolder(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === "Escape") closePanel();
+  // Auf der Startseite sind die Cues nicht sichtbar, deshalb wirken dort nur Leertaste und Esc.
+  if (showStart && (!tracks.length || !["Space", "Escape"].includes(e.code))) return;
   const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
   let action = null;
-  if (digit) { const i = Number(digit[1]) - 1; action = e.shiftKey ? () => stopTrack(i) : () => start(i); }
+  if (digit) { const i = pageOf(selected) * PAGE_SIZE + Number(digit[1]) - 1; action = e.shiftKey ? () => stopTrack(i) : () => start(i); }
   else if (e.code === "Space") action = playPause;
   else if (e.code === "Enter" || e.code === "NumpadEnter") action = () => start(selected);
   else if (e.code === "ArrowUp") action = () => select(selected - 1);
   else if (e.code === "ArrowDown") action = () => select(selected + 1);
+  else if (e.code === "ArrowLeft") action = () => changePage(-1);
+  else if (e.code === "ArrowRight") action = () => changePage(1);
   else if (e.code === "Escape") action = stopAll;
   if (!action) return;
   e.preventDefault();
@@ -515,20 +1001,30 @@ addEventListener("keydown", e => {
   // Gedrückt gehaltene Tasten dürfen nichts mehrfach auslösen. Nur das Markieren wiederholt sich.
   if (!e.repeat || e.code.startsWith("Arrow")) action();
 });
-addEventListener("keyup", e => { if (e.code === "Space" && !e.target.matches("input")) e.preventDefault(); });
+addEventListener("keyup", e => { if (e.code === "Space" && !showStart && !e.target.matches("input[type=number]")) e.preventDefault(); });
 // Knöpfe bekommen keinen Fokus, damit Leertaste und Enter immer das Pult steuern.
 addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
 
-$("open").addEventListener("click", chooseFolder);
-$("pause").addEventListener("click", playPause);
-$("stop").addEventListener("click", stopAll);
-$("wake").addEventListener("click", keepAwake);
+const onClick = (selector, action) => document.querySelectorAll(selector).forEach(el => el.addEventListener("click", action));
+onClick(".open, #choose", chooseFolder);
+onClick(".pauseBtn", playPause);
+onClick(".stopBtn", stopAll);
+onClick(".wake", () => prefs.wake ? keepAwake() : setWake(true));
+onClick(".langBtn", () => { prefs.lang = prefs.lang === "de" ? "en" : "de"; savePrefs(); applyLanguage(); });
+onClick(".outputBtn", chooseOutput);
+onClick("#toStage", () => setView("stage"));
+onClick("#toList", () => setView("list"));
+onClick("#home", () => { showStart = true; renderRecent(); showScreen(); });
+onClick("#back", () => { showStart = false; showScreen(); });
+onClick("#stageStart", () => start(selected));
+onClick(".prev", () => changePage(-1));
+onClick(".nextPage", () => changePage(1));
+$("wakeCheck").addEventListener("change", e => { setWake(e.target.checked); e.target.blur(); });
 addEventListener("beforeunload", e => {
   if (voices.length) { e.preventDefault(); e.returnValue = ""; }
 });
 
-$("version").textContent = `CueKiste ${VERSION}`;
-offerLastFolder();
+applyLanguage();
 keepAwake();
 </script>
 </body>

@@ -2,11 +2,13 @@
 
 Tondateien im Theater abfeuern: ein Soundboard für die Show in einer einzigen HTML-Datei. Keine Installation, kein Konto, offline nutzbar.
 
-*CueKiste is a single-file, offline sound cue player for theatre shows. Load a folder, fire sounds with the number keys, play/pause with space. The user interface is in German.*
+*CueKiste is a single-file, offline sound cue player for theatre shows. Load a folder, fire sounds with the number keys, play/pause with space. The user interface is available in English and German.*
 
 **[English guide](README.en.md)** · **[Mitentwickeln](CONTRIBUTING.md)** · **[Changelog](CHANGELOG.md)**
 
-![CueKiste mit geladenem Ordner](docs/screenshot.png)
+![Bühnenmodus](docs/stage.png)
+
+![Listenansicht mit Einstellungen pro Datei](docs/screenshot.png)
 
 > **Hinweis zur KI-Unterstützung:** CueKiste wurde mit Hilfe von KI entwickelt. Code, Tests und Dokumentation hat Claude (Anthropic, über Claude Code) nach Vorgaben von Patrick-706048 erstellt. Bitte teste das Tool vor einer Vorstellung selbst.
 >
@@ -20,7 +22,7 @@ Tondateien im Theater abfeuern: ein Soundboard für die Show in einer einzigen H
 
 1. `CueKiste.html` aus dem [neuesten Release](https://github.com/Patrick-706048/cuekiste/releases/latest) herunterladen.
 2. Mit Google Chrome öffnen.
-3. „Ordner öffnen“ klicken oder den Ordner mit den Tondateien ins Fenster ziehen.
+3. „Ordner auswählen …“ klicken oder den Ordner mit den Tondateien ins Fenster ziehen.
 4. Warten, bis oben „Bildschirm bleibt wach“ in Grün steht.
 
 Die Zeilen sind nach Dateinamen sortiert, Nummern wie `01_`, `02_` bestimmen also die Reihenfolge. Die Taste richtet sich nach der Zeile, nicht nach der Nummer im Namen.
@@ -29,42 +31,60 @@ Die Zeilen sind nach Dateinamen sortiert, Nummern wie `01_`, `02_` bestimmen als
 
 | Taste | Aktion |
 |---|---|
-| `1`–`9` (auch Ziffernblock) | Zeile 1–9 starten, zusätzlich zu laufenden Tönen |
-| `⇧` + `1`–`9` | Nur diese Zeile ausblenden und stoppen, zweimal drücken stoppt sofort |
+| `1`–`9` (auch Ziffernblock) | Cue 1–9 der sichtbaren Seite starten, zusätzlich zu laufenden Tönen |
+| `⇧` + `1`–`9` | Nur diesen Cue ausblenden und stoppen, zweimal drücken stoppt sofort |
 | `Leertaste` | Läuft etwas: alles pausieren. Ist etwas pausiert: fortsetzen. Sonst die markierte Datei starten |
 | `↑` `↓` | Markierung bewegen |
+| `←` `→` | Seite wechseln |
 | `Enter` | Markierte Datei starten, zusätzlich zu laufenden Tönen |
 | `Esc` | Alles ausblenden (Pausiertes wird sofort beendet), zweimal drücken stoppt sofort |
 | `⌘O` / `Strg+O` | Ordner öffnen |
 
-Mit der Maus: Ein Klick auf eine Zeile markiert sie. `▶` startet die Datei oder setzt sie fort, `■` blendet sie aus. Oben gibt es außerdem „Play / Pause“ und „Alles stoppen“.
+Mit der Maus: Ein Klick auf eine Zeile oder Kachel markiert sie. In der Liste startet `▶` die Datei oder setzt sie fort, `■` blendet sie aus.
+
+### Seiten
+
+Je neun Dateien bilden eine Seite. Die Tasten `1`–`9` gelten immer für die **sichtbare** Seite: Auf Seite 2 startet `1` den Cue 10. Die Seite folgt der Markierung. Nach Cue 9 wird also automatisch Seite 2 angezeigt.
+
+### Ansichten
+
+- **Listenansicht:** alle Dateien mit Lautstärke, Loop und Blenden, dazu Master-Regler und Ausgabegerät.
+- **Bühnenmodus:** groß der zuletzt gestartete laufende Ton mit Zeit und Fortschritt, daneben „Als Nächstes“ und weitere laufende oder pausierte Töne, unten die neun Cues der Seite. Namen werden ohne Endung und führende Nummer gezeigt (`04_Regen.mp3` → „Regen“).
+- **Startseite:** Ordner wählen, zuletzt verwendete Ordner, Wachhalten ein oder aus. Solange sie sichtbar ist, wirken nur `Leertaste` und `Esc`.
+
+Die Sprache (Deutsch oder Englisch) richtet sich nach dem Browser und lässt sich oben umschalten.
 
 ### So verhält sich die Wiedergabe
 
 - Nach jedem Start springt die Markierung zur nächsten Zeile, ohne diese zu starten.
 - Wird eine laufende Datei erneut gestartet, beginnt sie von vorn. Sie läuft nie doppelt.
-- Ab Zeile 10 gibt es keine Zifferntaste. Diese Dateien startest du mit `↑` `↓` und `Enter` oder mit `▶`.
 - Wird ein anderer Ordner geladen, stoppen alle Töne.
 - Beim Schließen oder Neuladen fragt der Browser nach, solange Töne laufen oder pausiert sind.
 
-## Lautstärke und Blenden
+## Lautstärke, Loop und Blenden
 
-Beides wird pro Datei eingestellt.
+Diese Werte werden in der Listenansicht pro Datei eingestellt.
 
 - **Lautstärke:** 0 bis 150 %, wirkt sofort. Über 100 % kann der Ton verzerren.
+- **Loop:** Die Datei wiederholt sich, bis du sie stoppst. Wird der Haken während der Wiedergabe entfernt, läuft die Runde zu Ende. Bei komprimierten Formaten wie MP3 kann zwischen den Runden eine kurze Lücke hörbar sein, WAV eignet sich für Loops am besten.
 - **Ein (s):** Einblenden beim Start, 0 bis 60 Sekunden, `0` = aus.
-- **Aus (s):** Ausblenden **beim Stoppen und am Ende der Datei**, 0 bis 60 Sekunden. Bei `0` endet die Datei ohne Blende, beim Stoppen wird trotzdem kurz (0,8 s) ausgeblendet.
+- **Aus (s):** Ausblenden **beim Stoppen und am Ende der Datei** (bei Loops nur beim Stoppen), 0 bis 60 Sekunden. Bei `0` endet die Datei ohne Blende, beim Stoppen wird trotzdem kurz (0,8 s) ausgeblendet.
 - Eine geänderte Ausblendzeit gilt beim Stoppen sofort. Einblenden und das Ausblenden am Dateiende greifen erst beim nächsten Start oder Fortsetzen.
 - Solange der Cursor in einem Blenden-Feld steht, sind die Tasten gesperrt. `Enter` oder `Esc` verlässt das Feld.
+
+## Master und Ausgabegerät
+
+- **Master:** 0 bis 100 %, gilt für alle Töne. Ein Wert unter 100 % wird auch im Bühnenmodus angezeigt.
+- **Ausgabegerät:** nur in Browsern, die das unterstützen (z. B. Chrome). Um die Geräte aufzulisten, verlangt der Browser eine Mikrofon-Freigabe. CueKiste nimmt nichts auf und beendet den Zugriff sofort wieder. Wird das gewählte Gerät abgezogen, wechselt der Ton mit einer Warnung zum Standardausgang. **Vor der Vorstellung hörbar prüfen.**
 
 ## Ordner, Dateien und Einstellungen
 
 - Angezeigt werden Dateien mit den Endungen MP3, WAV, M4A, AAC, AIF, AIFF, OGG, OPUS und FLAC. Welche davon abspielbar sind, hängt vom Browser ab.
 - Unterordner und versteckte Dateien werden ignoriert.
 - Nach Änderungen am Ordner muss er neu geladen werden.
-- Chrome und Edge können sich den letzten Ordner merken und bieten ihn über „Zuletzt: …“ an. Der Browser fragt dabei nach der Leseerlaubnis.
+- Chrome und Edge merken sich bis zu fünf Ordner unter „Zuletzt verwendet“. Der Browser fragt beim Öffnen nach der Leseerlaubnis.
 - Alle Dateien werden vorab in den Arbeitsspeicher geladen, damit sie ohne Verzögerung starten. Eine Minute Stereoton belegt grob 20 MB. Sehr große Sammlungen besser auf mehrere Ordner verteilen.
-- Lautstärke und Blenden speichert der Browser, zugeordnet über Ordner- und Dateiname:
+- Lautstärke, Loop und Blenden speichert der Browser, zugeordnet über Ordner- und Dateiname:
   - Nach dem Umbenennen sind die Werte neu einzustellen.
   - Gleichnamige Ordner mit gleichnamigen Dateien teilen sich die Werte.
   - Beim Löschen der Browserdaten gehen sie verloren.
@@ -90,11 +110,13 @@ Das Tool liest die Tondateien nur lokal, lädt nichts hoch und enthält kein Tra
 | Kein Ton | Lautstärke der Datei, Systemlautstärke und gewähltes Ausgabegerät prüfen |
 | Datei ist rot („defekt“) | Datei beschädigt oder Format nicht unterstützt. Als MP3 oder WAV neu speichern |
 | Datei fehlt in der Liste | Endung prüfen. Die Datei muss direkt im Ordner liegen, nicht in einem Unterordner |
-| „Zuletzt: …“ funktioniert nicht | Ordner über „Ordner öffnen“ neu wählen |
+| Ein Ordner unter „Zuletzt verwendet“ lässt sich nicht öffnen | Ordner neu wählen |
+| Ton kommt aus dem falschen Gerät | „Ausgabe“ in der Listenansicht und die Systemeinstellungen prüfen |
+| Falscher Cue bei Zifferntaste | Angezeigte Seite prüfen, die Tasten gelten nur für sie |
 
 ## Browser
 
-Automatisch getestet ist CueKiste mit Google Chrome unter macOS und mit WAV-Dateien. Nicht getestet sind bisher der Ordner-Dialog, das Hineinziehen von Ordnern, „Zuletzt: …“, andere Browser und Windows.
+Automatisch getestet ist CueKiste mit Google Chrome unter macOS und mit WAV-Dateien. Die Auswahl des Ausgabegeräts ist nur mit simulierten Geräten getestet. Nicht getestet sind bisher der Ordner-Dialog, das Hineinziehen von Ordnern, andere Browser und Windows.
 
 Fehler und Wünsche gern als [Issue](https://github.com/Patrick-706048/cuekiste/issues) melden.
 

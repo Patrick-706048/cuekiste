@@ -16,10 +16,10 @@ Fehlermeldungen, Wünsche und Pull Requests sind willkommen. Bei Fehlern helfen 
 
 Abschnitte im Skript von `CueKiste.html`:
 
-1. **Einstellungen pro Datei:** `localStorage`, Schlüssel `cuekiste:v1:<Ordner>/<Datei>`
-2. **Wiedergabe:** Web Audio. Jeder laufende Ton ist ein Eintrag in `voices` mit dem Zustand `playing`, `paused` oder `stopping`. Signalweg: Quelle → Einblenden → Ausblenden am Ende → Ausblenden beim Stoppen → Lautstärke → Ausgang. Pausieren stoppt die Quelle, Fortsetzen startet eine neue an derselben Stelle.
-3. **Ordner laden:** Ordner-Dialog, Dateiauswahl als Ersatz, Hineinziehen; der gemerkte Ordner liegt in IndexedDB
-4. **Oberfläche:** Liste, „Läuft“ und „Als Nächstes“, Hinweise
+1. **Einstellungen und Sprachen:** allgemeine Einstellungen unter `cuekiste:prefs`, pro Datei unter `cuekiste:v1:<Ordner>/<Datei>` in `localStorage`; alle Texte in `TEXT.de` und `TEXT.en`
+2. **Wiedergabe:** Web Audio. Jeder laufende Ton ist ein Eintrag in `voices` mit dem Zustand `playing`, `paused` oder `stopping`. Signalweg: Quelle → Einblenden → Ausblenden am Ende → Ausblenden beim Stoppen → Lautstärke mal Master → Ausgang. Pausieren stoppt die Quelle, Fortsetzen startet eine neue an derselben Stelle.
+3. **Ordner laden:** Ordner-Dialog, Dateiauswahl als Ersatz, Hineinziehen; die gemerkten Ordner liegen in IndexedDB
+4. **Oberfläche:** Startseite, Liste, Bühnenmodus, Master, Ausgabegerät. Die sichtbare Seite ergibt sich immer aus der Markierung (`selected`).
 5. **PC wach halten:** Screen Wake Lock API
 6. **Tastatur**
 
@@ -27,7 +27,7 @@ Abschnitte im Skript von `CueKiste.html`:
 
 - Eine einzelne Datei, die offline funktioniert. Keine externen Skripte, Schriften oder Netzwerkzugriffe.
 - Im Zweifel zählt die Sicherheit in der Vorstellung: nichts soll versehentlich starten, stoppen oder doppelt laufen.
-- Oberfläche und Kommentare sind deutsch.
+- Die Oberfläche ist deutsch und englisch. Jeder neue Text gehört in beide Sprachen (statisch über `data-i18n`, sonst über `tr()`). Code-Kommentare sind deutsch.
 - Wer das Speicherformat der Einstellungen ändert, muss vorhandene Werte weiter lesen können.
 
 ## Testen
@@ -41,11 +41,14 @@ node tests/run.mjs
 | Umgebungsvariable | Wirkung |
 |---|---|
 | `CHROME` | Pfad zu Chrome, falls er nicht am üblichen Ort liegt |
-| `SCREENSHOT` | Speichert am Ende ein Bildschirmfoto, z. B. `SCREENSHOT=docs/screenshot.png` |
+| `SCREENSHOT` | Speichert ein Bildschirmfoto der Liste, z. B. `SCREENSHOT=docs/screenshot.png` |
+| `SCREENSHOT_STAGE` | Dasselbe für den Bühnenmodus, z. B. `SCREENSHOT_STAGE=docs/stage.png` |
+
+Für die gemerkten Ordner starten die Tests kurz einen Server auf `127.0.0.1`, für das Ausgabegerät nutzen sie die simulierten Geräte von Chrome.
 
 Die Tests greifen direkt auf Variablen und Funktionen im Skript zu (`tracks`, `voices`, `selected`). Wer sie umbenennt, passt die Tests mit an.
 
-Von Hand zu prüfen, weil nicht abgedeckt: Ordner-Dialog, Hineinziehen, „Zuletzt: …“, echte MP3-Dateien, hörbarer Klang der Blenden und das Wachbleiben des Rechners.
+Von Hand zu prüfen, weil nicht abgedeckt: Ordner-Dialog, Hineinziehen, Leseerlaubnis für gemerkte Ordner, echte Ausgabegeräte samt Mikrofon-Freigabe, echte MP3-Dateien, hörbarer Klang von Blenden und Loops und das Wachbleiben des Rechners.
 
 ## Veröffentlichen
 
