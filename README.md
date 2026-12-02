@@ -4,6 +4,8 @@ Tondateien im Theater abfeuern: ein Soundboard für die Show in einer einzigen H
 
 *CueKiste is a single-file, offline sound cue player for theatre shows. Load a folder, fire sounds with the number keys, play/pause with space. The user interface is in German.*
 
+**[English guide](README.en.md)** · **[Mitentwickeln](CONTRIBUTING.md)** · **[Changelog](CHANGELOG.md)**
+
 ![CueKiste mit geladenem Ordner](docs/screenshot.png)
 
 > **Hinweis zur KI-Unterstützung:** CueKiste wurde mit Hilfe von KI entwickelt. Code, Tests und Dokumentation hat Claude (Anthropic, über Claude Code) nach Vorgaben von Patrick-706048 erstellt. Bitte teste das Tool vor einer Vorstellung selbst.
@@ -27,14 +29,50 @@ Die Zeilen sind nach Dateinamen sortiert, Nummern wie `01_`, `02_` bestimmen als
 
 | Taste | Aktion |
 |---|---|
-| `1`–`9` | Zeile 1–9 starten, zusätzlich zu laufenden Tönen |
-| `⇧` + `1`–`9` | Nur diese Zeile ausblenden und stoppen |
-| `Leertaste` | Alles pausieren oder fortsetzen. Läuft nichts, startet die markierte Datei |
-| `↑` `↓`, `Enter` | Markieren, markierte Datei starten |
-| `Esc` | Alles ausblenden, zweimal drücken stoppt sofort |
+| `1`–`9` (auch Ziffernblock) | Zeile 1–9 starten, zusätzlich zu laufenden Tönen |
+| `⇧` + `1`–`9` | Nur diese Zeile ausblenden und stoppen, zweimal drücken stoppt sofort |
+| `Leertaste` | Läuft etwas: alles pausieren. Ist etwas pausiert: fortsetzen. Sonst die markierte Datei starten |
+| `↑` `↓` | Markierung bewegen |
+| `Enter` | Markierte Datei starten, zusätzlich zu laufenden Tönen |
+| `Esc` | Alles ausblenden (Pausiertes wird sofort beendet), zweimal drücken stoppt sofort |
 | `⌘O` / `Strg+O` | Ordner öffnen |
 
-Lautstärke sowie Ein- und Ausblenden (in Sekunden, `0` = aus) werden pro Datei eingestellt. Die Einstellungen bleiben im Browser gespeichert, zugeordnet über Ordner- und Dateiname.
+Mit der Maus: Ein Klick auf eine Zeile markiert sie. `▶` startet die Datei oder setzt sie fort, `■` blendet sie aus. Oben gibt es außerdem „Play / Pause“ und „Alles stoppen“.
+
+### So verhält sich die Wiedergabe
+
+- Nach jedem Start springt die Markierung zur nächsten Zeile, ohne diese zu starten.
+- Wird eine laufende Datei erneut gestartet, beginnt sie von vorn. Sie läuft nie doppelt.
+- Ab Zeile 10 gibt es keine Zifferntaste. Diese Dateien startest du mit `↑` `↓` und `Enter` oder mit `▶`.
+- Wird ein anderer Ordner geladen, stoppen alle Töne.
+- Beim Schließen oder Neuladen fragt der Browser nach, solange Töne laufen oder pausiert sind.
+
+## Lautstärke und Blenden
+
+Beides wird pro Datei eingestellt.
+
+- **Lautstärke:** 0 bis 150 %, wirkt sofort. Über 100 % kann der Ton verzerren.
+- **Ein (s):** Einblenden beim Start, 0 bis 60 Sekunden, `0` = aus.
+- **Aus (s):** Ausblenden **beim Stoppen und am Ende der Datei**, 0 bis 60 Sekunden. Bei `0` endet die Datei ohne Blende, beim Stoppen wird trotzdem kurz (0,8 s) ausgeblendet.
+- Eine geänderte Ausblendzeit gilt beim Stoppen sofort. Einblenden und das Ausblenden am Dateiende greifen erst beim nächsten Start oder Fortsetzen.
+- Solange der Cursor in einem Blenden-Feld steht, sind die Tasten gesperrt. `Enter` oder `Esc` verlässt das Feld.
+
+## Ordner, Dateien und Einstellungen
+
+- Angezeigt werden Dateien mit den Endungen MP3, WAV, M4A, AAC, AIF, AIFF, OGG, OPUS und FLAC. Welche davon abspielbar sind, hängt vom Browser ab.
+- Unterordner und versteckte Dateien werden ignoriert.
+- Nach Änderungen am Ordner muss er neu geladen werden.
+- Chrome und Edge können sich den letzten Ordner merken und bieten ihn über „Zuletzt: …“ an. Der Browser fragt dabei nach der Leseerlaubnis.
+- Alle Dateien werden vorab in den Arbeitsspeicher geladen, damit sie ohne Verzögerung starten. Eine Minute Stereoton belegt grob 20 MB. Sehr große Sammlungen besser auf mehrere Ordner verteilen.
+- Lautstärke und Blenden speichert der Browser, zugeordnet über Ordner- und Dateiname:
+  - Nach dem Umbenennen sind die Werte neu einzustellen.
+  - Gleichnamige Ordner mit gleichnamigen Dateien teilen sich die Werte.
+  - Beim Löschen der Browserdaten gehen sie verloren.
+  - Online-Version, heruntergeladene Datei, andere Browser und andere Rechner haben getrennte Einstellungen. Einen Export gibt es nicht.
+
+## Datenschutz
+
+Das Tool liest die Tondateien nur lokal, lädt nichts hoch und enthält kein Tracking. Die Online-Version wird von GitHub Pages ausgeliefert, dafür gelten die Datenschutzbestimmungen von GitHub. Sie braucht zum Öffnen eine Internetverbindung, für die Vorstellung ist die heruntergeladene Datei die bessere Wahl.
 
 ## Vor der Vorstellung
 
@@ -42,21 +80,23 @@ Lautstärke sowie Ein- und Ausblenden (in Sekunden, `0` = aus) werden pro Datei 
 - Netzteil anschließen, Deckel offen lassen, Benachrichtigungen ausschalten.
 - Einen Probelauf mit den echten Dateien über die Tonanlage machen.
 
-## Browser und Formate
+## Wenn etwas hakt
 
-Automatisch getestet ist CueKiste mit Google Chrome unter macOS und mit WAV-Dateien. Andere Browser und Windows sind noch nicht getestet. Welche Formate abspielbar sind (MP3, WAV, M4A, OGG, FLAC und weitere), hängt vom Browser ab. Nicht abspielbare Dateien werden rot markiert.
+| Problem | Abhilfe |
+|---|---|
+| „Achtung: PC kann einschlafen“ | Ins Fenster klicken und es sichtbar lassen. Bleibt die Meldung, den Energiesparmodus ausschalten |
+| „Dieser Browser kann den PC nicht wach halten“ | Chrome verwenden oder den Ruhezustand in den Systemeinstellungen ausschalten |
+| Tasten bewirken nichts | Ins Fenster klicken. Steht der Cursor in einem Blenden-Feld, `Enter` drücken |
+| Kein Ton | Lautstärke der Datei, Systemlautstärke und gewähltes Ausgabegerät prüfen |
+| Datei ist rot („defekt“) | Datei beschädigt oder Format nicht unterstützt. Als MP3 oder WAV neu speichern |
+| Datei fehlt in der Liste | Endung prüfen. Die Datei muss direkt im Ordner liegen, nicht in einem Unterordner |
+| „Zuletzt: …“ funktioniert nicht | Ordner über „Ordner öffnen“ neu wählen |
 
-## Entwicklung
+## Browser
 
-Der gesamte Code steckt in `CueKiste.html`, ohne Build-Schritt und ohne Abhängigkeiten.
+Automatisch getestet ist CueKiste mit Google Chrome unter macOS und mit WAV-Dateien. Nicht getestet sind bisher der Ordner-Dialog, das Hineinziehen von Ordnern, „Zuletzt: …“, andere Browser und Windows.
 
-```sh
-node tests/run.mjs   # braucht Node ab 22 und Google Chrome
-```
-
-Neue Version: `VERSION` in `CueKiste.html` und `CHANGELOG.md` anpassen, Tag `vX.Y.Z` setzen und ein Release mit `CueKiste.html` als Anhang erstellen.
-
-Fehler und Wünsche gern als Issue melden.
+Fehler und Wünsche gern als [Issue](https://github.com/Patrick-706048/cuekiste/issues) melden.
 
 ## Lizenz
 
