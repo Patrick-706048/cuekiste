@@ -140,12 +140,6 @@
   .chip:disabled { visibility:hidden; }
   .stage-foot { flex:none; display:flex; flex-wrap:wrap; gap:4px 22px; padding:10px 24px; white-space:nowrap; color:var(--dim); font-size:13px; }
 
-  /* Auswahl des Ausgabegeräts */
-  #outputPanel { position:fixed; inset:0; z-index:5; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; padding:16px; }
-  #outputPanel > div { width:100%; max-width:460px; max-height:100%; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:10px; }
-  #outputPanel h3 { margin:0; }
-  #outputPanel p { margin:0; color:var(--dim); }
-
   @media (max-height:700px) { .big { padding:8px; font-size:16px; } .next { padding:10px 16px; gap:4px; } .next button { padding:7px; font-size:16px; } .side { gap:8px; } }
 
   @media (max-width:800px) {
@@ -175,6 +169,7 @@
         <button id="choose" class="primary" data-i18n="choose"></button>
       </div>
       <div class="hint">MP3 · WAV · M4A · AAC · AIFF · OGG · OPUS · FLAC</div>
+      <div class="hint" data-i18n="outputHint"></div>
     </div>
     <div class="start-side">
       <h3 data-i18n="recent"></h3>
@@ -200,7 +195,7 @@
     </div>
     <div class="tools">
       <label class="master"><span data-i18n="master"></span><input type="range" id="master" min="0" max="100" step="1"><output id="masterOut"></output></label>
-      <button class="outputBtn"></button>
+      <span class="hint" data-i18n="outputHint"></span>
       <div class="pager" id="pager" hidden><button class="prev">←</button><button class="nextPage">→</button><span id="pageInfo"></span></div>
     </div>
     <div class="now">
@@ -224,7 +219,6 @@
     <span id="stageInfo"></span>
     <span class="spacer"></span>
     <span id="stageMaster"></span>
-    <span id="stageOutput"></span>
     <button class="pill wake"></button>
     <button class="langBtn"></button>
     <button id="toList" data-i18n="normalView"></button>
@@ -250,7 +244,6 @@
   <div class="stage-foot" id="stageFoot"></div>
 </div>
 
-<div id="outputPanel" hidden><div></div></div>
 <div id="notice" hidden><span></span></div>
 <input type="file" id="picker" webkitdirectory multiple hidden>
 
@@ -272,10 +265,9 @@ let selected = 0;      // die sichtbare Seite ergibt sich immer aus der Markieru
 let folderName = "";
 let loadId = 0;
 let showStart = true;
-let sinkId = "", sinkLabel = "";   // tatsächlich verwendetes Ausgabegerät, "" = Standard
 
 /* ---------- Allgemeine Einstellungen ---------- */
-const prefs = { lang: /^de/i.test(navigator.language) ? "de" : "en", view: "list", master: 100, wake: true, sinkId: "", sinkLabel: "" };
+const prefs = { lang: /^de/i.test(navigator.language) ? "de" : "en", view: "list", master: 100, wake: true };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem("cuekiste:prefs") || "{}")); } catch {}
 function savePrefs() { try { localStorage.setItem("cuekiste:prefs", JSON.stringify(prefs)); } catch {} }
 
@@ -291,11 +283,7 @@ const TEXT = {
     fadeInLabel:"Einblenden in Sekunden", fadeOutLabel:"Ausblenden in Sekunden", stopTitle:"Ausblenden / Stopp", prevPage:"Vorherige Seite", nextPage:"Nächste Seite",
     pageInfo:"Seite {p} von {n} · Tasten 1–9 = Cues {a}–{b}", stageInfo:"{folder} · {count} Cues · Seite {p} von {n}", percent:"{v} %",
     loading:"lädt …", broken:"defekt", paused:"Pausiert", pausedSuffix:" (Pause)", fading:"Blendet aus", fadingSuffix:" (blendet aus)", ready:"Bereit", cue:"Cue {n}",
-    output:"Ausgabe: {name}", defaultOutput:"Standard", outputTitle:"Ausgabegerät", outputUnsupported:"Dieser Browser kann das Ausgabegerät nicht wechseln",
-    outputPermission:"Der Browser zeigt die Ausgabegeräte erst nach einer Mikrofon-Freigabe. CueKiste nimmt nichts auf und beendet den Zugriff sofort wieder.",
-    allow:"Freigabe erteilen", cancel:"Schließen", outputDenied:"Ohne Freigabe lassen sich die Ausgabegeräte nicht anzeigen", outputNone:"Keine weiteren Ausgabegeräte gefunden",
-    outputFailed:"Ausgabegerät konnte nicht verwendet werden", outputMissing:"Gespeichertes Ausgabegerät nicht verfügbar. Ton läuft über Standard.",
-    outputLost:"Achtung: Ausgabegerät getrennt. Ton läuft jetzt über Standard.", outputUnnamed:"Gerät {n}",
+    outputHint:"Ausgabegerät: im System wählen, CueKiste folgt der Systemeinstellung.",
     wakeOn:"● Bildschirm bleibt wach", wakeFail:"Achtung: PC kann einschlafen. Hier klicken.", wakeNone:"Achtung: Dieser Browser kann den PC nicht wach halten", wakeOff:"Wachhalten ist aus. Hier klicken.",
     saveFailed:"Einstellungen konnten nicht gespeichert werden", isBroken:"„{name}“ ist defekt und kann nicht abgespielt werden", isLoading:"„{name}“ wird noch geladen",
     noAudio:"In diesem Ordner liegen keine Tondateien", someBroken:"Achtung: {n} Datei(en) defekt oder nicht unterstützt (rot markiert)",
@@ -313,11 +301,7 @@ const TEXT = {
     fadeInLabel:"Fade-in in seconds", fadeOutLabel:"Fade-out in seconds", stopTitle:"Fade out / stop", prevPage:"Previous page", nextPage:"Next page",
     pageInfo:"Page {p} of {n} · keys 1–9 = cues {a}–{b}", stageInfo:"{folder} · {count} cues · page {p} of {n}", percent:"{v}%",
     loading:"loading …", broken:"broken", paused:"Paused", pausedSuffix:" (paused)", fading:"Fading out", fadingSuffix:" (fading out)", ready:"Ready", cue:"cue {n}",
-    output:"Output: {name}", defaultOutput:"Default", outputTitle:"Output device", outputUnsupported:"This browser cannot switch the output device",
-    outputPermission:"The browser only lists output devices after you grant microphone access. CueKiste records nothing and releases the microphone immediately.",
-    allow:"Grant access", cancel:"Close", outputDenied:"Output devices cannot be listed without permission", outputNone:"No other output devices found",
-    outputFailed:"Could not use that output device", outputMissing:"Saved output device not available. Using the default.",
-    outputLost:"Warning: output device disconnected. Sound now uses the default.", outputUnnamed:"Device {n}",
+    outputHint:"Output device: choose it in your system settings, CueKiste follows it.",
     wakeOn:"● Screen stays awake", wakeFail:"Warning: computer may sleep. Click here.", wakeNone:"Warning: this browser cannot keep the computer awake", wakeOff:"Keep-awake is off. Click here.",
     saveFailed:"Settings could not be saved", isBroken:"“{name}” is broken and cannot be played", isLoading:"“{name}” is still loading",
     noAudio:"There are no sound files in this folder", someBroken:"Warning: {n} file(s) broken or unsupported (marked red)",
@@ -333,9 +317,6 @@ function tr(key, vars = {}) {
 function audio() {
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
-    if (prefs.sinkId && ctx.setSinkId) {
-      setOutput(prefs.sinkId, prefs.sinkLabel).then(ok => { if (!ok) notice(tr("outputMissing"), 10000); });
-    }
   }
   return ctx;
 }
@@ -768,7 +749,6 @@ function renderStage() {
   const page = pageOf(selected), pages = pageCount();
   setText($("stageInfo"), tr("stageInfo", { folder: folderName, count: tracks.length, p: page + 1, n: pages }));
   setText($("stageMaster"), prefs.master < 100 ? `${tr("master")} ${tr("percent", { v: prefs.master })}` : "");
-  setText($("stageOutput"), sinkId ? tr("output", { name: sinkLabel }) : "");
 
   // Groß angezeigt wird der zuletzt gestartete laufende Ton, sonst ein pausierter, sonst ein ausblendender.
   const last = state => voices.filter(v => v.state === state).pop();
@@ -843,7 +823,6 @@ function applyLanguage() {
   document.querySelector(".version").textContent = `CueKiste ${VERSION}`;
   renderFooters();
   showMaster();
-  showOutput();
   showWake();
   renderRecent();
   if (tracks.length) buildRows();
@@ -862,78 +841,6 @@ $("master").addEventListener("input", () => {
   showMaster();
 });
 $("master").addEventListener("change", () => $("master").blur());
-
-/* ---------- Ausgabegerät ---------- */
-const canSwitchOutput = !!(window.AudioContext && AudioContext.prototype.setSinkId && navigator.mediaDevices);
-function showOutput() {
-  document.querySelectorAll(".outputBtn").forEach(b => {
-    b.textContent = tr("output", { name: sinkId ? sinkLabel : tr("defaultOutput") });
-    b.disabled = !canSwitchOutput;
-    b.title = canSwitchOutput ? tr("outputTitle") : tr("outputUnsupported");
-  });
-}
-async function setOutput(id, label) {
-  try {
-    await audio().setSinkId(id);
-    sinkId = id; sinkLabel = id ? label : "";
-    showOutput(); render();
-    return true;
-  } catch { return false; }
-}
-const outputDevices = async () => (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audiooutput" && d.deviceId);
-
-function panel(text, buttons) {
-  const box = $("outputPanel").firstElementChild;
-  const title = document.createElement("h3"), info = document.createElement("p");
-  title.textContent = tr("outputTitle");
-  info.textContent = text;
-  info.hidden = !text;
-  box.replaceChildren(title, info, ...buttons.map(([label, action, primary]) => {
-    const b = document.createElement("button");
-    b.textContent = label;
-    if (primary) b.className = "primary";
-    b.onclick = action;
-    return b;
-  }));
-  $("outputPanel").hidden = false;
-}
-const closePanel = () => { $("outputPanel").hidden = true; };
-
-async function chooseOutput() {
-  const devices = await outputDevices().catch(() => []);
-  if (!devices.some(d => d.label)) return panel(tr("outputPermission"), [[tr("allow"), askForOutputs, true], [tr("cancel"), closePanel]]);
-  listOutputs(devices);
-}
-async function askForOutputs() {
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    stream.getTracks().forEach(track => track.stop());
-  } catch { closePanel(); return notice(tr("outputDenied")); }
-  listOutputs(await outputDevices());
-}
-function listOutputs(devices) {
-  const others = devices.filter(d => d.deviceId !== "default");
-  const choose = async (id, label) => {
-    closePanel();
-    if (!(await setOutput(id, label))) return notice(tr("outputFailed"));
-    prefs.sinkId = sinkId; prefs.sinkLabel = sinkLabel; savePrefs();
-  };
-  const button = (id, label) => [(id === sinkId ? "● " : "") + label, () => choose(id, label), id === sinkId];
-  panel(others.length ? "" : tr("outputNone"), [
-    button("", tr("defaultOutput")),
-    ...others.map((d, i) => button(d.deviceId, d.label || tr("outputUnnamed", { n: i + 1 }))),
-    [tr("cancel"), closePanel]
-  ]);
-}
-// Wird das gewählte Gerät abgezogen, geht der Ton sichtbar auf den Standardausgang zurück.
-if (canSwitchOutput) navigator.mediaDevices.addEventListener("devicechange", async () => {
-  if (!sinkId) return;
-  const devices = await outputDevices().catch(() => []);
-  if (devices.length && !devices.some(d => d.deviceId === sinkId)) {
-    await setOutput("", "");
-    notice(tr("outputLost"), 15000);
-  }
-});
 
 let noticeTimer = 0;
 function notice(text, ms = 3500) {
@@ -982,7 +889,6 @@ addEventListener("keydown", e => {
   }
   if ((e.metaKey || e.ctrlKey) && e.code === "KeyO") { e.preventDefault(); chooseFolder(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.code === "Escape") closePanel();
   // Auf der Startseite sind die Cues nicht sichtbar, deshalb wirken dort nur Leertaste und Esc.
   if (showStart && (!tracks.length || !["Space", "Escape"].includes(e.code))) return;
   const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
@@ -1011,7 +917,6 @@ onClick(".pauseBtn", playPause);
 onClick(".stopBtn", stopAll);
 onClick(".wake", () => prefs.wake ? keepAwake() : setWake(true));
 onClick(".langBtn", () => { prefs.lang = prefs.lang === "de" ? "en" : "de"; savePrefs(); applyLanguage(); });
-onClick(".outputBtn", chooseOutput);
 onClick("#toStage", () => setView("stage"));
 onClick("#toList", () => setView("list"));
 onClick("#home", () => { showStart = true; renderRecent(); showScreen(); });

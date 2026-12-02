@@ -21,7 +21,7 @@ Tondateien im Theater abfeuern: ein Soundboard für die Show in einer einzigen H
 **Offline für die Vorstellung:**
 
 1. `CueKiste.html` aus dem [neuesten Release](https://github.com/Patrick-706048/cuekiste/releases/latest) herunterladen.
-2. Mit Google Chrome öffnen.
+2. Mit Google Chrome oder Safari öffnen (siehe [Browser](#browser)).
 3. „Ordner auswählen …“ klicken oder den Ordner mit den Tondateien ins Fenster ziehen.
 4. Warten, bis oben „Bildschirm bleibt wach“ in Grün steht.
 
@@ -48,7 +48,7 @@ Je neun Dateien bilden eine Seite. Die Tasten `1`–`9` gelten immer für die **
 
 ### Ansichten
 
-- **Listenansicht:** alle Dateien mit Lautstärke, Loop und Blenden, dazu Master-Regler und Ausgabegerät.
+- **Listenansicht:** alle Dateien mit Lautstärke, Loop und Blenden, dazu der Master-Regler.
 - **Bühnenmodus:** groß der zuletzt gestartete laufende Ton mit Zeit und Fortschritt, daneben „Als Nächstes“ und weitere laufende oder pausierte Töne, unten die neun Cues der Seite. Namen werden ohne Endung und führende Nummer gezeigt (`04_Regen.mp3` → „Regen“).
 - **Startseite:** Ordner wählen, zuletzt verwendete Ordner, Wachhalten ein oder aus. Solange sie sichtbar ist, wirken nur `Leertaste` und `Esc`.
 
@@ -75,7 +75,7 @@ Diese Werte werden in der Listenansicht pro Datei eingestellt.
 ## Master und Ausgabegerät
 
 - **Master:** 0 bis 100 %, gilt für alle Töne. Ein Wert unter 100 % wird auch im Bühnenmodus angezeigt.
-- **Ausgabegerät:** nur in Browsern, die das unterstützen (z. B. Chrome). Um die Geräte aufzulisten, verlangt der Browser eine Mikrofon-Freigabe. CueKiste nimmt nichts auf und beendet den Zugriff sofort wieder. Wird das gewählte Gerät abgezogen, wechselt der Ton mit einer Warnung zum Standardausgang. **Vor der Vorstellung hörbar prüfen.**
+- **Ausgabegerät:** CueKiste spielt über das im System gewählte Gerät. Unter macOS wählst du es im Kontrollzentrum unter „Ton“. Eine Auswahl im Tool gibt es bewusst nicht, weil Browser die Gerätenamen erst nach einer Mikrofon-Freigabe herausgeben. **Vor der Vorstellung hörbar prüfen.**
 
 ## Ordner, Dateien und Einstellungen
 
@@ -111,12 +111,19 @@ Das Tool liest die Tondateien nur lokal, lädt nichts hoch und enthält kein Tra
 | Datei ist rot („defekt“) | Datei beschädigt oder Format nicht unterstützt. Als MP3 oder WAV neu speichern |
 | Datei fehlt in der Liste | Endung prüfen. Die Datei muss direkt im Ordner liegen, nicht in einem Unterordner |
 | Ein Ordner unter „Zuletzt verwendet“ lässt sich nicht öffnen | Ordner neu wählen |
-| Ton kommt aus dem falschen Gerät | „Ausgabe“ in der Listenansicht und die Systemeinstellungen prüfen |
+| Ton kommt aus dem falschen Gerät | Ausgabegerät in den Systemeinstellungen wählen, z. B. wenn sich Kopfhörer verbunden haben |
 | Falscher Cue bei Zifferntaste | Angezeigte Seite prüfen, die Tasten gelten nur für sie |
 
 ## Browser
 
-Automatisch getestet ist CueKiste mit Google Chrome unter macOS und mit WAV-Dateien. Die Auswahl des Ausgabegeräts ist nur mit simulierten Geräten getestet. Nicht getestet sind bisher der Ordner-Dialog, das Hineinziehen von Ordnern, andere Browser und Windows.
+| | Chrome | Safari (geprüft mit WebKit) |
+|---|---|---|
+| Wiedergabe, Tasten, Bühnenmodus, Loop, Blenden | ✓ | ✓ |
+| Bildschirm wach halten | ✓ | vorhanden, im echten Safari bitte prüfen |
+| Zuletzt verwendete Ordner | ✓ | nicht möglich, Ordner jedes Mal neu wählen |
+| AIFF-Dateien | nicht abspielbar (rot markiert) | ✓ |
+
+Automatisch getestet ist CueKiste unter macOS mit Google Chrome und mit **WebKit, der Engine von Safari**, nicht mit Safari selbst. Im echten Safari wurde CueKiste zusätzlich von Hand ausprobiert. Die automatischen Tests nutzen vor allem WAV-Dateien. Nicht automatisch getestet sind der Ordner-Dialog, das Hineinziehen von Ordnern, das Wachbleiben im echten Safari, Edge, Firefox und Windows. Mach vor einer Vorstellung einen Probelauf in dem Browser, den du verwenden willst.
 
 Fehler und Wünsche gern als [Issue](https://github.com/Patrick-706048/cuekiste/issues) melden.
 

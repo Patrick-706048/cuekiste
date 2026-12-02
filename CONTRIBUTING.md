@@ -13,19 +13,21 @@ Fehlermeldungen, Wünsche und Pull Requests sind willkommen. Bei Fehlern helfen 
 | `tests/run.mjs` | Browsertests |
 | `tests/browser.mjs` | Startet Chrome und steuert ihn über das DevTools-Protokoll |
 | `tests/testfiles.mjs` | Erzeugt die Testtöne |
+| `tests/webkit.mjs` | Führt dieselben Tests über Playwright in WebKit aus |
 
 Abschnitte im Skript von `CueKiste.html`:
 
 1. **Einstellungen und Sprachen:** allgemeine Einstellungen unter `cuekiste:prefs`, pro Datei unter `cuekiste:v1:<Ordner>/<Datei>` in `localStorage`; alle Texte in `TEXT.de` und `TEXT.en`
 2. **Wiedergabe:** Web Audio. Jeder laufende Ton ist ein Eintrag in `voices` mit dem Zustand `playing`, `paused` oder `stopping`. Signalweg: Quelle → Einblenden → Ausblenden am Ende → Ausblenden beim Stoppen → Lautstärke mal Master → Ausgang. Pausieren stoppt die Quelle, Fortsetzen startet eine neue an derselben Stelle.
 3. **Ordner laden:** Ordner-Dialog, Dateiauswahl als Ersatz, Hineinziehen; die gemerkten Ordner liegen in IndexedDB
-4. **Oberfläche:** Startseite, Liste, Bühnenmodus, Master, Ausgabegerät. Die sichtbare Seite ergibt sich immer aus der Markierung (`selected`).
+4. **Oberfläche:** Startseite, Liste, Bühnenmodus, Master. Die sichtbare Seite ergibt sich immer aus der Markierung (`selected`).
 5. **PC wach halten:** Screen Wake Lock API
 6. **Tastatur**
 
 ## Grundsätze
 
 - Eine einzelne Datei, die offline funktioniert. Keine externen Skripte, Schriften oder Netzwerkzugriffe.
+- Kein Zugriff auf Mikrofon oder Kamera. Das Ausgabegerät wählt man im System.
 - Im Zweifel zählt die Sicherheit in der Vorstellung: nichts soll versehentlich starten, stoppen oder doppelt laufen.
 - Die Oberfläche ist deutsch und englisch. Jeder neue Text gehört in beide Sprachen (statisch über `data-i18n`, sonst über `tr()`). Code-Kommentare sind deutsch.
 - Wer das Speicherformat der Einstellungen ändert, muss vorhandene Werte weiter lesen können.
@@ -38,17 +40,26 @@ Benötigt Node ab 22 und Google Chrome. Ausgeführt wurden die Tests bisher nur 
 node tests/run.mjs
 ```
 
+Dieselben Tests laufen auch in WebKit, der Engine von Safari. Dafür wird einmalig Playwright gebraucht:
+
+```sh
+npm install --no-save playwright && npx playwright install webkit
+BROWSER=webkit node tests/run.mjs
+```
+
 | Umgebungsvariable | Wirkung |
 |---|---|
 | `CHROME` | Pfad zu Chrome, falls er nicht am üblichen Ort liegt |
+| `BROWSER` | `webkit` testet in WebKit statt in Chrome |
+| `PLAYWRIGHT` | Pfad zur `index.mjs` von Playwright, falls das Paket außerhalb des Projekts liegt |
 | `SCREENSHOT` | Speichert ein Bildschirmfoto der Liste, z. B. `SCREENSHOT=docs/screenshot.png` |
 | `SCREENSHOT_STAGE` | Dasselbe für den Bühnenmodus, z. B. `SCREENSHOT_STAGE=docs/stage.png` |
 
-Für die gemerkten Ordner starten die Tests kurz einen Server auf `127.0.0.1`, für das Ausgabegerät nutzen sie die simulierten Geräte von Chrome.
+Für die gemerkten Ordner starten die Tests kurz einen Server auf `127.0.0.1`.
 
 Die Tests greifen direkt auf Variablen und Funktionen im Skript zu (`tracks`, `voices`, `selected`). Wer sie umbenennt, passt die Tests mit an.
 
-Von Hand zu prüfen, weil nicht abgedeckt: Ordner-Dialog, Hineinziehen, Leseerlaubnis für gemerkte Ordner, echte Ausgabegeräte samt Mikrofon-Freigabe, echte MP3-Dateien, hörbarer Klang von Blenden und Loops und das Wachbleiben des Rechners.
+Von Hand zu prüfen, weil nicht abgedeckt: Ordner-Dialog, Hineinziehen, Leseerlaubnis für gemerkte Ordner, echte MP3-Dateien, hörbarer Klang von Blenden und Loops und das Wachbleiben des Rechners.
 
 ## Veröffentlichen
 

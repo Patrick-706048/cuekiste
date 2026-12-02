@@ -11,7 +11,7 @@ CueKiste is a sound cue player for theatre shows in a single HTML file. No insta
 ## Getting started
 
 1. Try it [online](https://patrick-706048.github.io/cuekiste/), or download `CueKiste.html` from the [latest release](https://github.com/Patrick-706048/cuekiste/releases/latest) for offline use.
-2. Open it in Google Chrome.
+2. Open it in Google Chrome or Safari. Safari cannot remember folders, so you choose the folder each time.
 3. Click “Choose folder …” or drag your folder of sound files into the window.
 4. Wait for the green “Screen stays awake”.
 
@@ -34,7 +34,7 @@ After each start the selection moves to the next row. Restarting a playing file 
 
 ## Views
 
-- **Normal view:** all files with their settings, master volume and output device.
+- **Normal view:** all files with their settings and the master volume.
 - **Stage mode:** the current sound in large type, up next, other active sounds, and the nine cues of the page.
 
 ## Settings
@@ -42,7 +42,7 @@ After each start the selection moves to the next row. Restarting a playing file 
 - **Volume:** per file, 0–150% (above 100% may distort). **Master:** 0–100% for everything.
 - **Loop:** repeats until stopped. MP3 may have a short gap between rounds, WAV works best.
 - **In (s) / Out (s):** fade-in and fade-out in seconds. Fade-out applies when stopping and at the end of the file. With `0`, stopping still fades for 0.8 s.
-- **Output device:** supported browsers only (such as Chrome). Listing devices requires microphone permission; nothing is recorded. Tested with simulated devices only, so check by ear before a show.
+- **Output device:** CueKiste uses the device selected in your system settings. It never asks for microphone access. Check by ear before a show.
 
 Settings are stored in your browser by folder and file name. There is no export. Chrome and Edge remember up to five folders.
 
@@ -52,6 +52,6 @@ Settings are stored in your browser by folder and file name. There is no export.
 - Plug in power, keep the lid open, turn off notifications.
 - Subfolders are ignored. All files are loaded into memory.
 - Your sound files stay on your computer.
-- Automatically tested only with Chrome on macOS and WAV files.
+- Automatically tested on macOS with Chrome and with WebKit (Safari's engine, not Safari itself), mostly with WAV files; additionally tried by hand in Safari.
 
 [MIT license](LICENSE)

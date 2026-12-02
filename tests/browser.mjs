@@ -8,6 +8,7 @@ const CHROME = process.env.CHROME || {
 }[process.platform] || 'google-chrome';
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export async function launch(url, profile, extra = []) {
+  if (process.env.BROWSER === 'webkit') return (await import('./webkit.mjs')).launchWebkit(url);
   fs.rmSync(profile, { recursive: true, force: true });
   const proc = spawn(CHROME,
     ['--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--mute-audio', ...extra, url], { stdio: 'ignore' });

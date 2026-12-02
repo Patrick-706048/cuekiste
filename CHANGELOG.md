@@ -2,15 +2,16 @@
 
 Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 
-## [1.1.0] – unveröffentlicht
+## [1.1.0] – 2026-12-03
 
 ### Neu
 
 - Bühnenmodus mit großer Anzeige und den neun Cues der Seite
 - Seiten zu je neun Cues, Wechsel mit `←` `→`
-- Loop pro Datei, Master-Lautstärke, Wahl des Ausgabegeräts
+- Loop pro Datei, Master-Lautstärke
 - Startseite mit bis zu fünf zuletzt verwendeten Ordnern und abschaltbarem Wachhalten
 - Oberfläche auf Deutsch und Englisch
+- Safari unterstützt; die Tests laufen zusätzlich in WebKit
 
 ### Geändert
 

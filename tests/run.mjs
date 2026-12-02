@@ -13,7 +13,7 @@ const dir = path.join(scratch, 'Demo-Show');
 writeTestFolder(dir);
 const longDir = path.join(scratch, 'Lange-Show');
 writeLongFolder(longDir, 20);
-const c = await launch(pathToFileURL(app).href, path.join(scratch, 'profile'), ['--headless=new', '--window-size=1280,860', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']);
+const c = await launch(pathToFileURL(app).href, path.join(scratch, 'profile'), ['--headless=new', '--window-size=1280,860']);
 let failed = 0;
 const check = (name, ok, info = '') => { if (!ok) failed++; console.log(ok ? 'OK  ' : 'FAIL', name, ok ? '' : JSON.stringify(info)); };
 const vk = { Space: [32, ' '], Enter: [13, 'Enter'], Escape: [27, 'Escape'], ArrowUp: [38, 'ArrowUp'], ArrowDown: [40, 'ArrowDown'], ArrowLeft: [37, 'ArrowLeft'], ArrowRight: [39, 'ArrowRight'] };
@@ -192,6 +192,12 @@ await press('#startScreen .wake'); await sleep(300);
 check('Wachhalten wieder an', await c.ev(`prefs.wake && !!wakeLock && !wakeLock.released`));
 await press('#back'); check('Zurück-Knopf', await shown('listView'));
 
+// Ordner merken können sich nur Browser mit Ordner-Dialog. Safari (WebKit) zeigt stattdessen einen Hinweis.
+if (process.env.BROWSER === 'webkit') {
+  await press('#home'); await sleep(200);
+  check('Ohne Ordner-Dialog: Hinweis statt Liste', await c.ev(`!window.showDirectoryPicker && $('recentList').children.length === 0 && $('recentHint').textContent === tr('recentUnsupported')`));
+  await press('#back');
+} else {
 // Zuletzt verwendete Ordner (mit echten Handles aus dem privaten Browser-Dateisystem).
 // Das gibt es unter file:// nicht, deshalb liefert hier ein lokaler Server die Datei aus.
 const server = http.createServer((_, res) => { res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(fs.readFileSync(app)); });
@@ -223,21 +229,11 @@ check('Kein doppelter Eintrag', recent.again === 'C1,F1,E1,D1,B1' && recent.show
 check('Eintrag entfernen und öffnen', recent.forgot === 'F1,E1,D1,B1' && recent.opened === 'F', recent);
 check('Gemerkter Ordner aus 1.0 bleibt', recent.old === 'Anull', recent);
 
-// Ausgabegerät (mit den simulierten Geräten von Chrome)
+// Ab hier wieder die lokale Datei
 server.close(); server.closeAllConnections();
 await c.send('Page.navigate', { url: pathToFileURL(app).href }); await sleep(900);
-await load(dir);
-await press('#listView .outputBtn'); await sleep(500);
-if (await c.ev(`!!$('outputPanel').querySelector('.primary') && !$('outputPanel').textContent.includes('●')`)) { await press('#outputPanel .primary'); await sleep(800); }
-const offered = await c.ev(`[...$('outputPanel').querySelectorAll('button')].map(b => b.textContent)`);
-check('Ausgabegeräte aufgelistet', offered.length >= 3, offered);
-await press('#outputPanel button:nth-of-type(2)'); await sleep(500);
-const sink = await c.ev('({ ctx: ctx.sinkId, sinkId, label: sinkLabel })');
-check('Ausgabegerät gewechselt', sink.ctx && sink.ctx === sink.sinkId, [sink, offered]);
-await reload(); await load(dir); await sleep(500);
-check('Ausgabegerät wird gemerkt', await c.ev(`ctx.sinkId === ${JSON.stringify(sink.sinkId)}`), await c.ev('ctx.sinkId'));
-await c.ev(`navigator.mediaDevices.enumerateDevices = async () => [{ kind: 'audiooutput', deviceId: 'anderes', label: 'x' }]; navigator.mediaDevices.dispatchEvent(new Event('devicechange'))`); await sleep(500);
-check('Abgezogenes Gerät: Standard mit Warnung', await c.ev(`ctx.sinkId === '' && sinkId === '' && !$('notice').hidden`));
+}
+check('Kein Mikrofonzugriff im Code', !/getUserMedia|enumerateDevices|setSinkId/.test(fs.readFileSync(app, 'utf8')));
 await c.ev(`localStorage.setItem('cuekiste:prefs', JSON.stringify({ lang: 'de' }))`);
 await c.send('Page.reload'); await sleep(800);
 const d3 = await c.send('DOM.getDocument'); const q3 = await c.send('DOM.querySelector', { nodeId: d3.root.nodeId, selector: '#picker' });
