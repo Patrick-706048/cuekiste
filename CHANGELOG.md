@@ -2,6 +2,10 @@
 
 Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.0.1] – 2026-12-02
+
+- Hinweis auf die Entwicklung mit KI-Unterstützung im Tool und im README
+
 ## [1.0.0] – 2026-12-02
 
 Erste öffentliche Version.
